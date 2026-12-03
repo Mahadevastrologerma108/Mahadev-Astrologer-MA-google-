@@ -72,80 +72,317 @@ window.saveTokenToDatabase = async (token) => {
 };
 
 /* ==========================================
-   4. APPOINTMENT SYSTEM (TELEGRAM ALERT)
+   4. APPOINTMENT SYSTEM (VALIDATED + TELEGRAM ALERT)
    ========================================== */
 const appointmentForm = document.getElementById('consultation-form');
+
+// Required fields are switched according to the selected service.
+window.syncAppointmentRequirements = function() {
+    if (!appointmentForm) return;
+    const service = document.getElementById('service-select')?.value;
+    const fieldIds = [
+        'single-dob', 'single-time', 'single-place',
+        'm-name', 'm-dob', 'm-time', 'm-place',
+        'f-name', 'f-dob', 'f-time', 'f-place'
+    ];
+    fieldIds.forEach(id => {
+        const field = document.getElementById(id);
+        if (field) {
+            field.required = false;
+            field.setCustomValidity('');
+        }
+    });
+
+    const requiredByService = {
+        kundli_making: ['single-dob', 'single-time', 'single-place'],
+        combo_analysis: ['single-dob', 'single-time', 'single-place'],
+        numerology: ['single-dob'],
+        kundli_matching: ['m-name', 'm-dob', 'm-time', 'm-place', 'f-name', 'f-dob', 'f-time', 'f-place'],
+        palmistry: []
+    };
+
+    (requiredByService[service] || []).forEach(id => {
+        const field = document.getElementById(id);
+        if (field) field.required = true;
+    });
+};
+
+function getAppointmentContactMethod() {
+    return document.querySelector('input[name="contact-method"]:checked')?.value || 'WhatsApp';
+}
+
+function validateAppointmentForm() {
+    if (!appointmentForm) return false;
+    window.syncAppointmentRequirements();
+
+    const service = document.getElementById('service-select')?.value || '';
+    const allowedServices = ['kundli_making', 'kundli_matching', 'palmistry', 'numerology', 'combo_analysis'];
+    const serviceField = document.getElementById('service-select');
+
+    if (!allowedServices.includes(service)) {
+        serviceField?.setCustomValidity('Please select a valid service.');
+        serviceField?.reportValidity();
+        return false;
+    }
+
+    serviceField?.setCustomValidity('');
+
+    // Required text fields must contain real characters, not only spaces.
+    const requiredFields = appointmentForm.querySelectorAll(
+        'input[required], select[required], textarea[required]'
+    );
+
+    for (const field of requiredFields) {
+        field.setCustomValidity('');
+
+        if (
+            field.type !== 'checkbox' &&
+            field.type !== 'radio' &&
+            !String(field.value || '').trim()
+        ) {
+            field.setCustomValidity('Please fill out this field.');
+            field.reportValidity();
+            field.focus();
+            return false;
+        }
+    }
+
+    const name = document.getElementById('user-name');
+
+    if (name && name.value.trim().length < 2) {
+        name.setCustomValidity('Please enter your full name (at least 2 characters).');
+        name.reportValidity();
+        name.focus();
+        return false;
+    }
+
+    if (name) name.setCustomValidity('');
+
+    const contact = document.getElementById('contact-detail');
+    const method = getAppointmentContactMethod();
+    const contactValue = contact?.value.trim() || '';
+
+    if (!contact || !contactValue) {
+        contact?.setCustomValidity('Please enter your contact details.');
+        contact?.reportValidity();
+        contact?.focus();
+        return false;
+    }
+
+    contact.setCustomValidity('');
+
+    if (method === 'WhatsApp') {
+        const digits = contactValue.replace(/\D/g, '');
+
+        if (
+            !/^[+\d\s().-]+$/.test(contactValue) ||
+            digits.length < 7 ||
+            digits.length > 15
+        ) {
+            contact.setCustomValidity(
+                'Please enter a valid WhatsApp number, including country code if needed.'
+            );
+        }
+    } else if (method === 'Telegram') {
+        const username = /^@?[A-Za-z0-9_]{5,32}$/.test(contactValue);
+
+        const link = /^https?:\/\/(www\.)?t\.me\/[A-Za-z0-9_]{5,32}\/?$/i.test(contactValue);
+
+        if (!username && !link) {
+            contact.setCustomValidity(
+                'Enter a valid Telegram username (e.g. @username) or t.me link.'
+            );
+        }
+    } else if (method === 'Email') {
+        contact.type = 'email';
+
+        if (!contact.validity.valid) {
+            contact.setCustomValidity('Please enter a valid email address.');
+        }
+    }
+
+    if (!contact.validity.valid) {
+        contact.reportValidity();
+        contact.focus();
+        return false;
+    }
+
+    return appointmentForm.reportValidity();
+}
+
+// Keep required fields synchronized even if the UI script is delayed.
+document.getElementById('service-select')?.addEventListener(
+    'change',
+    window.syncAppointmentRequirements
+);
+
+document.querySelectorAll('input[name="contact-method"]').forEach(radio => {
+    radio.addEventListener('change', () => {
+        const contact = document.getElementById('contact-detail');
+        if (!contact) return;
+
+        contact.setCustomValidity('');
+
+        const method = getAppointmentContactMethod();
+
+        contact.type =
+            method === 'Email' ? 'email' :
+            (method === 'WhatsApp' ? 'tel' : 'text');
+    });
+});
+
+window.syncAppointmentRequirements();
+
 if (appointmentForm) {
     appointmentForm.addEventListener('submit', async (e) => {
         e.preventDefault();
-        const btn = e.target.querySelector('button');
-        const originalText = btn.innerText;
-        btn.innerText = "🔱 SENDING...";
-        btn.disabled = true;
+
+        if (!validateAppointmentForm()) return;
+
+        const btn = e.submitter || appointmentForm.querySelector('button[type="submit"]');
+        const originalText = btn ? btn.innerText : '';
+
+        if (btn) {
+            btn.innerText = '🔱 SENDING...';
+            btn.disabled = true;
+        }
 
         try {
             const keys = await getSecureKeys();
 
             const service = document.getElementById('service-select').value;
-            const name = document.getElementById('user-name').value;
-            const contactDetail = document.getElementById('contact-detail').value;
-            const contactMethod = document.querySelector('input[name="contact-method"]:checked').value;
+            const name = document.getElementById('user-name').value.trim();
+            const contactDetail = document.getElementById('contact-detail').value.trim();
+            const contactMethod = getAppointmentContactMethod();
             const wantsUID = document.getElementById('generate-uid').checked;
 
             const subData = {
-                service, name, contact_method: contactMethod, contact_detail: contactDetail,
+                service,
+                name,
+                contact_method: contactMethod,
+                contact_detail: contactDetail,
                 generate_uid: wantsUID,
                 timestamp: serverTimestamp()
             };
 
             if (service === 'kundli_matching') {
-                subData.male_details = { 
-                    name: document.getElementById('m-name').value, 
-                    dob: document.getElementById('m-dob').value, 
-                    time: document.getElementById('m-time').value, 
-                    place: document.getElementById('m-place').value 
+                subData.male_details = {
+                    name: document.getElementById('m-name').value.trim(),
+                    dob: document.getElementById('m-dob').value,
+                    time: document.getElementById('m-time').value,
+                    place: document.getElementById('m-place').value.trim()
                 };
-                subData.female_details = { 
-                    name: document.getElementById('f-name').value, 
-                    dob: document.getElementById('f-dob').value, 
-                    time: document.getElementById('f-time').value, 
-                    place: document.getElementById('f-place').value 
+
+                subData.female_details = {
+                    name: document.getElementById('f-name').value.trim(),
+                    dob: document.getElementById('f-dob').value,
+                    time: document.getElementById('f-time').value,
+                    place: document.getElementById('f-place').value.trim()
                 };
-            } else {
-                subData.dob = document.getElementById('single-dob')?.value || "";
-                subData.time = document.getElementById('single-time')?.value || "";
-                subData.place = document.getElementById('single-place')?.value || "";
+
+            } else if (
+                service === 'kundli_making' ||
+                service === 'combo_analysis' ||
+                service === 'numerology'
+            ) {
+                subData.dob = document.getElementById('single-dob')?.value || '';
+
+                if (service !== 'numerology') {
+                    subData.time = document.getElementById('single-time')?.value || '';
+                    subData.place = document.getElementById('single-place')?.value.trim() || '';
+                }
             }
 
-            await addDoc(collection(db, "appointments"), subData);
+            await addDoc(collection(db, 'appointments'), subData);
 
             if (keys && keys.tg && keys.cid) {
-                let tgMsg = `🔱 <b>NEW APPOINTMENT</b> 🔱\n👤 <b>Name:</b> ${name}\n✨ <b>Service:</b> ${service.toUpperCase()}\n📞 <b>Contact:</b> ${contactDetail}\n📡 <b>Method:</b> ${contactMethod}\n🔑 <b>UID:</b> ${wantsUID ? "YES" : "NO"}`;
+                const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, ch => ({
+                    '&': '&amp;',
+                    '<': '&lt;',
+                    '>': '&gt;',
+                    '"': '&quot;',
+                    "'": '&#39;'
+                }[ch]));
+
+                let tgMsg =
+                    `🔱 <b>NEW APPOINTMENT</b> 🔱\n` +
+                    `👤 <b>Name:</b> ${escapeHTML(name)}\n` +
+                    `✨ <b>Service:</b> ${escapeHTML(service.toUpperCase())}\n` +
+                    `📞 <b>Contact:</b> ${escapeHTML(contactDetail)}\n` +
+                    `📡 <b>Method:</b> ${escapeHTML(contactMethod)}\n` +
+                    `🔑 <b>UID:</b> ${wantsUID ? 'YES' : 'NO'}`;
 
                 if (service === 'kundli_matching') {
-                    tgMsg += `\n\n👦 <b>BOY:</b> ${subData.male_details.name}\n📅 <b>DOB:</b> ${subData.male_details.dob}\n🕛 <b>Time:</b> ${subData.male_details.time}\n📍 <b>Place:</b> ${subData.male_details.place}`;
-                    tgMsg += `\n\n👧 <b>GIRL:</b> ${subData.female_details.name}\n📅 <b>DOB:</b> ${subData.female_details.dob}\n🕛 <b>Time:</b> ${subData.female_details.time}\n📍 <b>Place:</b> ${subData.female_details.place}`;
-                } else {
-                    tgMsg += `\n📅 <b>DOB:</b> ${subData.dob}\n🕛 <b>Time:</b> ${subData.time}\n📍 <b>Place:</b> ${subData.place}`;
+                    const m = subData.male_details;
+                    const f = subData.female_details;
+
+                    tgMsg +=
+                        `\n\n👦 <b>BOY:</b> ${escapeHTML(m.name)}` +
+                        `\n📅 <b>DOB:</b> ${escapeHTML(m.dob)}` +
+                        `\n🕛 <b>Time:</b> ${escapeHTML(m.time)}` +
+                        `\n📍 <b>Place:</b> ${escapeHTML(m.place)}`;
+
+                    tgMsg +=
+                        `\n\n👧 <b>GIRL:</b> ${escapeHTML(f.name)}` +
+                        `\n📅 <b>DOB:</b> ${escapeHTML(f.dob)}` +
+                        `\n🕛 <b>Time:</b> ${escapeHTML(f.time)}` +
+                        `\n📍 <b>Place:</b> ${escapeHTML(f.place)}`;
+
+                } else if (subData.dob) {
+                    tgMsg += `\n📅 <b>DOB:</b> ${escapeHTML(subData.dob)}`;
+
+                    if (subData.time) {
+                        tgMsg += `\n🕛 <b>Time:</b> ${escapeHTML(subData.time)}`;
+                    }
+
+                    if (subData.place) {
+                        tgMsg += `\n📍 <b>Place:</b> ${escapeHTML(subData.place)}`;
+                    }
                 }
-                
-                await fetch(`https://api.telegram.org/bot${keys.tg}/sendMessage`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ chat_id: keys.cid, text: tgMsg, parse_mode: 'HTML' })
-                });
+
+                const telegramResponse = await fetch(
+                    `https://api.telegram.org/bot${keys.tg}/sendMessage`,
+                    {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            chat_id: keys.cid,
+                            text: tgMsg,
+                            parse_mode: 'HTML'
+                        })
+                    }
+                );
+
+                if (!telegramResponse.ok) {
+                    console.error(
+                        'Telegram notification failed:',
+                        await telegramResponse.text()
+                    );
+                }
             }
 
-            alert("🔱 Pranaam! Aapki request Mahadev tak pahunch gayi hai.");
-            e.target.reset(); 
-            if(window.applyFormLogic) window.applyFormLogic();
-        
+            alert('🔱 Pranaam! Aapki request safaltapurvak bhej di gayi hai.');
+
+            appointmentForm.reset();
+            window.syncAppointmentRequirements();
+
+            if (window.applyFormLogic) {
+                window.applyFormLogic();
+            }
+
+            if (window.syncContactMethod) {
+                window.syncContactMethod('WA');
+            }
+
         } catch (err) {
-            console.error("🔱 Form Error:", err);
-            alert("Network error aaya hai, kripya puna prayas karein.");
+            console.error('🔱 Form Error:', err);
+            alert('Request bhejne mein dikkat aayi hai. Kripya dobara prayas karein.');
+
         } finally {
-            btn.innerText = originalText;
-            btn.disabled = false;
+            if (btn) {
+                btn.innerText = originalText;
+                btn.disabled = false;
+            }
         }
     });
 }
@@ -164,6 +401,7 @@ window.submitFeedback = async function() {
         alert("🔱 Pranaam! Kripya submit karne se pehle Star (⭐) dekar rating chunein.");
         return;
     }
+
     if (!text) {
         alert("🔱 Kripya apna anubhav (feedback) box mein likhein.");
         return;
@@ -171,25 +409,28 @@ window.submitFeedback = async function() {
 
     try {
         await addDoc(collection(db, "feedbacks"), {
-            text, 
-            rating: parseInt(rating), 
-            timestamp: serverTimestamp(), 
+            text,
+            rating: parseInt(rating),
+            timestamp: serverTimestamp(),
             status: "pending",
-            userName: (user && user.email === "mannumani108@gmail.com") ? "MAHADEV ASTROLOGER MA" : (user ? user.displayName : "Mahadev Bhakt"),
+            userName: (user && user.email === "mannumani108@gmail.com")
+                ? "MAHADEV ASTROLOGER MA"
+                : (user ? user.displayName : "Mahadev Bhakt"),
             userPhoto: user ? user.photoURL : "assets/images/default-avatar.png",
             userId: user ? user.uid : "guest"
         });
 
         alert("🔱 Dhanyawad! Aapka feedback safaltapurvak bhej diya gaya hai. Approve hone ke baad yeh site par dikhega.");
-        
+
         document.getElementById('user-feedback').value = "";
         window.selectedRating = 0;
-        document.querySelectorAll('.star').forEach(s => { 
-            s.style.color = '#888'; 
-            s.innerText = '☆'; 
+
+        document.querySelectorAll('.star').forEach(s => {
+            s.style.color = '#888';
+            s.innerText = '☆';
         });
 
-    } catch (e) { 
+    } catch (e) {
         console.error("🔱 Feedback Error:", e);
         alert("Network error aaya hai.");
     }
@@ -197,7 +438,7 @@ window.submitFeedback = async function() {
 
 // B. Feedback Load aur Admin Reply Dikhane ka Engine
 window.loadTestimonials = async function() {
-    const testimonialContainer = document.getElementById('display-feedbacks'); 
+    const testimonialContainer = document.getElementById('display-feedbacks');
     if (!testimonialContainer) return;
 
     // 🚩 CHECK: Kya aap login hain?
@@ -217,8 +458,8 @@ window.loadTestimonials = async function() {
 
         querySnapshot.forEach((docSnap) => {
             const data = docSnap.data();
-            const feedbackId = docSnap.id; // Is ID se hum reply link karenge
-            const stars = "⭐".repeat(data.rating || 5); 
+            const feedbackId = docSnap.id;
+            const stars = "⭐".repeat(data.rating || 5);
 
             // 1. Agar Admin ne reply diya hai toh ye dikhega (Sabko dikhega)
             const officialReplyHTML = data.adminReply ? `
@@ -254,6 +495,7 @@ window.loadTestimonials = async function() {
         });
 
         testimonialContainer.innerHTML = html || "<p style='color:#888; text-align:center;'>Pehle anubhav likhne wale bhakt banein!</p>";
+
     } catch (error) {
         console.error("🔱 Testimonial Fetch Error:", error);
     }
@@ -262,7 +504,7 @@ window.loadTestimonials = async function() {
 // C. Admin Reply Firebase Bhejne ka Engine
 window.submitAdminReply = async function(feedbackId) {
     const replyText = document.getElementById(`reply-input-${feedbackId}`).value.trim();
-    
+
     if (!replyText) {
         alert("🔱 Kripya uttar (reply) box mein kuch likhein.");
         return;
@@ -270,13 +512,15 @@ window.submitAdminReply = async function(feedbackId) {
 
     try {
         const docRef = doc(db, "feedbacks", feedbackId);
+
         await updateDoc(docRef, {
             adminReply: replyText,
             repliedAt: serverTimestamp()
         });
 
         alert("🔱 Aapka uttar safaltapurvak site par jod diya gaya hai!");
-        window.loadTestimonials(); // Page bina reload kiye naya data dikhayega
+        window.loadTestimonials();
+
     } catch (e) {
         console.error("🔱 Admin Reply Error:", e);
         alert("Network error aaya hai.");
@@ -284,35 +528,48 @@ window.submitAdminReply = async function(feedbackId) {
 };
 
 document.addEventListener('DOMContentLoaded', () => {
-    if (typeof loadTestimonials === 'function') loadTestimonials();
+    if (typeof loadTestimonials === 'function') {
+        loadTestimonials();
+    }
 });
 
 /* ==========================================
    6. AUTHENTICATION UI & ENGINE (WITH GLOBAL ADMIN BROADCAST)
    ========================================== */
 window.loginWithGoogle = () => signInWithPopup(auth, provider);
+
 window.logoutUser = () => signOut(auth).then(() => {
-    localStorage.removeItem('isAdmin'); // Ensure admin state is wiped on logout
+    localStorage.removeItem('isAdmin');
     window.location.reload();
 });
 
 window.changeLang = (lang) => {
     localStorage.setItem("userLang", lang);
-    document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
-    document.querySelectorAll(`.lang-btn[data-lang="${lang}"]`).forEach(btn => btn.classList.add('active'));
-    if (typeof window.toggleLanguage === "function") window.toggleLanguage(); 
+
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.remove('active');
+    });
+
+    document.querySelectorAll(`.lang-btn[data-lang="${lang}"]`).forEach(btn => {
+        btn.classList.add('active');
+    });
+
+    if (typeof window.toggleLanguage === "function") {
+        window.toggleLanguage();
+    }
 };
 
 function updateAuthUI(user) {
     const desktopContainer = document.getElementById('user-display-desktop');
     const mobileContainer = document.getElementById('user-display-mobile');
-    
+
     if (!desktopContainer && !mobileContainer) {
         setTimeout(() => updateAuthUI(user), 300);
         return;
     }
-    
+
     const currentLang = localStorage.getItem('selectedLang') || 'en';
+
     const langSwitcherHTML = `<div class="lang-switcher">
         <button onclick="window.changeLang('hi')" class="lang-btn ${currentLang === 'hi' ? 'active' : ''}" data-lang="hi">HI</button>
         <button onclick="window.changeLang('en')" class="lang-btn ${currentLang === 'en' ? 'active' : ''}" data-lang="en">EN</button>
@@ -320,25 +577,26 @@ function updateAuthUI(user) {
 
     if (user) {
         localStorage.setItem("userEmail", user.email);
-        
+
         // 🚩 ADMIN CHECK LOGIC FOR UI & GLOBAL AUTHORITY
         const isAdmin = user.email === "mannumani108@gmail.com";
-        
+
         if (isAdmin) {
             localStorage.setItem('isAdmin', 'true');
-            // Broadcast the signal to the entire site (caught by products-handler.js)
             window.dispatchEvent(new CustomEvent('adminLoggedIn'));
             console.log("🔱 Admin Privileges Activated and Broadcasted.");
         } else {
             localStorage.removeItem('isAdmin');
         }
 
-        const displayDisplayName = isAdmin 
-            ? "MAHADEV ASTROLOGER MA" 
+        const displayDisplayName = isAdmin
+            ? "MAHADEV ASTROLOGER MA"
             : (user.displayName ? user.displayName.split(' ')[0].toUpperCase() : 'DEVOTEE');
-            
-        const photo = user.photoURL ? `<img src="${user.photoURL}" style="width:28px; height:28px; border-radius:50%; border: 1px solid var(--gold-main); object-fit:cover;">` : '';
-        
+
+        const photo = user.photoURL
+            ? `<img src="${user.photoURL}" style="width:28px; height:28px; border-radius:50%; border: 1px solid var(--gold-main); object-fit:cover;">`
+            : '';
+
         const loggedInHTML = `
             ${langSwitcherHTML}
             <div style="display:flex; align-items:center; gap:6px; margin-right:10px;">
@@ -347,20 +605,22 @@ function updateAuthUI(user) {
             </div>
             <button onclick="window.logoutUser()" class="logout-btn-minimal">LOGOUT</button>
         `;
-        
-        if(desktopContainer) desktopContainer.innerHTML = loggedInHTML;
-        if(mobileContainer) mobileContainer.innerHTML = loggedInHTML;
-        
-        // 🚩 Admin hone par reviews dobara load karo taaki reply dabba dikh jaye
+
+        if (desktopContainer) desktopContainer.innerHTML = loggedInHTML;
+        if (mobileContainer) mobileContainer.innerHTML = loggedInHTML;
+
         if (isAdmin && typeof window.loadTestimonials === 'function') {
-             window.loadTestimonials();
+            window.loadTestimonials();
         }
+
     } else {
         localStorage.removeItem("userEmail");
         localStorage.removeItem('isAdmin');
+
         const loggedOutHTML = `${langSwitcherHTML}<button onclick="window.loginWithGoogle()" class="auth-btn-divine">🔱 LOGIN</button>`;
-        if(desktopContainer) desktopContainer.innerHTML = loggedOutHTML;
-        if(mobileContainer) mobileContainer.innerHTML = loggedOutHTML;
+
+        if (desktopContainer) desktopContainer.innerHTML = loggedOutHTML;
+        if (mobileContainer) mobileContainer.innerHTML = loggedOutHTML;
     }
 }
 
@@ -369,21 +629,23 @@ function startAuthObserver() {
         updateAuthUI(user);
     });
 }
+
 document.addEventListener('DOMContentLoaded', startAuthObserver);
 
 /* 🔐 MAHADEV BOT BRIDGE (v2.1) */
 window.getDivineKey = async function() {
     console.log("🔱 DivineKey Engine: Fetching secure token...");
+
     try {
-        // Hum getSecureKeys function ko call kar rahe hain jo handler mein pehle se hai
-        const keys = await getSecureKeys(); 
-        
+        const keys = await getSecureKeys();
+
         if (keys && keys.hf) {
             console.log("🔱 DivineKey Engine: Token retrieved successfully.");
-            return keys.hf; 
+            return keys.hf;
         } else {
             throw new Error("Token missing in Remote Config");
         }
+
     } catch (err) {
         console.error("🔱 DivineKey Engine Error:", err.message);
         return null;
