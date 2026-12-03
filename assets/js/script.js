@@ -8,46 +8,58 @@ window.syncContactMethod = function(type) {
     const warning = document.getElementById('email-warning');
     const lang = localStorage.getItem('preferredLang') || 'hi';
     const t = window.translations ? window.translations[lang] : null;
-
     if (!input) return;
 
+    input.setCustomValidity('');
     if (type === 'WA') {
-        input.placeholder = (t && t.ph_contact) ? t.ph_contact : (lang === 'hi' ? "व्हाट्सएप नंबर" : "WhatsApp Number");
-        if(warning) warning.style.display = "none";
+        input.type = 'tel';
+        input.inputMode = 'tel';
+        input.autocomplete = 'tel';
+        input.placeholder = (t && t.ph_contact) ? t.ph_contact : (lang === 'hi' ? 'व्हाट्सएप नंबर' : 'WhatsApp Number');
+        if (warning) warning.style.display = 'none';
     } else if (type === 'TG') {
-        input.placeholder = "Telegram Username / Link";
-        if(warning) warning.style.display = "none";
+        input.type = 'text';
+        input.inputMode = 'text';
+        input.autocomplete = 'off';
+        input.placeholder = 'Telegram Username / Link';
+        if (warning) warning.style.display = 'none';
     } else if (type === 'EM') {
-        input.placeholder = lang === 'hi' ? "आपका ईमेल पता" : "Your Email Address";
-        if(warning) warning.style.display = "block";
+        input.type = 'email';
+        input.inputMode = 'email';
+        input.autocomplete = 'email';
+        input.placeholder = lang === 'hi' ? 'आपका ईमेल पता' : 'Your Email Address';
+        if (warning) warning.style.display = 'block';
     }
 };
 
-// 2. Astrology Sections Toggle Logic
+// 2. Astrology Sections + service-wise required fields
 window.applyFormLogic = function() {
     const svc = document.getElementById('service-select')?.value;
     const singleSec = document.getElementById('section-single');
     const matchingSec = document.getElementById('section-matching');
     const palmInst = document.getElementById('palm-instruction');
     const timePlaceGroup = document.getElementById('time-place-group');
-
     if (!svc) return;
 
-    // Reset Defaults
-    if(singleSec) singleSec.style.display = 'block';
-    if(matchingSec) matchingSec.style.display = 'none';
-    if(palmInst) palmInst.style.display = 'none';
-    if(timePlaceGroup) timePlaceGroup.style.display = 'grid';
+    // UI visibility
+    if (singleSec) singleSec.style.display = 'block';
+    if (matchingSec) matchingSec.style.display = 'none';
+    if (palmInst) palmInst.style.display = 'none';
+    if (timePlaceGroup) timePlaceGroup.style.display = 'grid';
 
-    // Custom Rules
     if (svc === 'kundli_matching') {
-        if(singleSec) singleSec.style.display = 'none';
-        if(matchingSec) matchingSec.style.display = 'block';
+        if (singleSec) singleSec.style.display = 'none';
+        if (matchingSec) matchingSec.style.display = 'block';
     } else if (svc === 'palmistry' || svc === 'combo_analysis') {
-        if(palmInst) palmInst.style.display = 'block';
-        if(svc === 'palmistry' && timePlaceGroup) timePlaceGroup.style.display = 'none';
+        if (palmInst) palmInst.style.display = 'block';
+        if (svc === 'palmistry' && timePlaceGroup) timePlaceGroup.style.display = 'none';
     } else if (svc === 'numerology' && timePlaceGroup) {
         timePlaceGroup.style.display = 'none';
+    }
+
+    // Let the form handler update required attributes for the selected service.
+    if (typeof window.syncAppointmentRequirements === 'function') {
+        window.syncAppointmentRequirements();
     }
 };
 
@@ -55,7 +67,7 @@ window.applyFormLogic = function() {
 // 3. PWA Install Button Logic (Error Fixed)
 // ======================================================
 // 🚩 NOTE: deferredPrompt ek hi baar declare hona chahiye
-let deferredPromptInstall = null; 
+let deferredPromptInstall = null;
 const installContainer = document.getElementById('install-container');
 const installBtn = document.getElementById('btn-install');
 
@@ -84,9 +96,9 @@ async function subscribeForPanchang() {
     try {
         const permission = await Notification.requestPermission();
         if (permission === 'granted') {
-            const messaging = firebase.messaging(); 
-            const token = await messaging.getToken({ 
-                vapidKey: 'BP4DF0BmcxCRMUu779YG5DlJdMQBwTC-w1JFOLTVyGwFp2RqY16uhIVkmuYm2V0RKI0BTKT-QTsjkialJZIWHBA' 
+            const messaging = firebase.messaging();
+            const token = await messaging.getToken({
+                vapidKey: 'BP4DF0BmcxCRMUu779YG5DlJdMQBwTC-w1JFOLTVyGwFp2RqY16uhIVkmuYm2V0RKI0BTKT-QTsjkialJZIWHBA'
             });
 
             if (token && window.saveTokenToDatabase) {
@@ -132,19 +144,27 @@ window.addChatMessage = function(text, className) {
 
     const msgDiv = document.createElement('div');
     msgDiv.className = className;
-    
+
     // Agar AI message hai (bold text ke sath)
     if(text.includes('<b>')) {
         msgDiv.innerHTML = text;
     } else {
         msgDiv.innerText = text;
     }
-    
+
     chatBody.appendChild(msgDiv);
-    
+
     // Auto-scroll to bottom
     chatBody.scrollTop = chatBody.scrollHeight;
 };
 
 // 🚩 NOTE: Purana 'sendBotMessage' aur Hugging Face ka nakli logic yahan se hata diya gaya hai.
 // Ab saara AI aur Navigation kaam tumhare naye PRO 'bot.js' se hoga.
+
+// Handler dynamically loads this file; initialize immediately even if DOMContentLoaded has fired.
+window.applyFormLogic();
+const selectedContact = document.querySelector('input[name="contact-method"]:checked');
+if (selectedContact && window.syncContactMethod) {
+    const methodMap = { WhatsApp: 'WA', Telegram: 'TG', Email: 'EM' };
+    window.syncContactMethod(methodMap[selectedContact.value] || 'WA');
+}
