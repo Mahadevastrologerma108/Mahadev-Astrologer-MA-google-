@@ -247,7 +247,33 @@ if (appointmentForm) {
             btn.disabled = true;
         }
 
-        try {
+               try {
+
+            // =====================================
+            // 🔐 LOGIN REQUIRED BEFORE SUBMISSION
+            // =====================================
+
+            let user = auth.currentUser;
+
+            if (!user) {
+
+                if (typeof window.loginWithGoogle !== 'function') {
+                    throw new Error('Google Login is not available.');
+                }
+
+                alert('🔱 Pranaam! Enquiry submit karne ke liye Google Login zaroori hai.');
+
+                const loginResult = await window.loginWithGoogle();
+
+                user = loginResult?.user || auth.currentUser;
+
+            }
+
+            if (!user) {
+                throw new Error('Login required before submission.');
+            }
+
+            // Existing notification system
             const keys = await getSecureKeys();
 
             const service = document.getElementById('service-select').value;
@@ -257,13 +283,19 @@ if (appointmentForm) {
             const wantsUID = document.getElementById('generate-uid').checked;
 
             const subData = {
-                service,
-                name,
-                contact_method: contactMethod,
-                contact_detail: contactDetail,
-                generate_uid: wantsUID,
-                timestamp: serverTimestamp()
-            };
+    service,
+    name,
+    contact_method: contactMethod,
+    contact_detail: contactDetail,
+    generate_uid: wantsUID,
+
+    // 🔐 Authenticated User Information
+    uid: user.uid,
+    email: user.email || '',
+    userName: user.displayName || '',
+
+    timestamp: serverTimestamp()
+};
 
             if (service === 'kundli_matching') {
                 subData.male_details = {
