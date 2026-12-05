@@ -55,19 +55,36 @@ console.log("🔱 Mahadev Handler: Fully Modular & Active.");
 /* ==========================================
    3. NOTIFICATION TOKEN SYNC
    ========================================== */
+
 window.saveTokenToDatabase = async (token) => {
     try {
-        const userEmail = localStorage.getItem("userEmail") || "guest";
+        const user = auth.currentUser;
+
+        // Login mandatory
+        if (!user || !user.uid || !user.email) {
+            console.warn("🔱 Login required for notification subscription.");
+            return false;
+        }
+
+        if (!token) {
+            throw new Error("FCM token is missing.");
+        }
+
         await setDoc(doc(db, "fcm_tokens", token), {
             token: token,
-            email: userEmail,
-            platform: 'web/pwa',
+            uid: user.uid,
+            email: user.email,
+            platform: "web/pwa",
             status: "active",
             subscribedAt: serverTimestamp()
         });
-        console.log("🔱 Token Synced with Firestore.");
-    } catch (err) { 
-        console.error("🔱 Token Sync Error:", err); 
+
+        console.log("🔱 Authenticated FCM Token Synced.");
+        return true;
+
+    } catch (err) {
+        console.error("🔱 Token Sync Error:", err);
+        return false;
     }
 };
 
