@@ -30,6 +30,10 @@ import {
     signInWithPopup, onAuthStateChanged, signOut 
 } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 
+import {
+    getMessaging, getToken, isSupported
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-messaging.js";
+
 // Cache variables for keys
 let cachedKeys = { hf: null, tg: null, cid: null };
 
@@ -89,7 +93,115 @@ window.saveTokenToDatabase = async (token) => {
 };
 
 /* ==========================================
-   4. APPOINTMENT SYSTEM (VALIDATED + TELEGRAM ALERT)
+   4. CENTRAL FCM SUBSCRIPTION ENGINE
+   Runs on every page that loads this handler.
+   Permission is requested only after a user click.
+   ========================================== */
+
+const MAHADEV_VAPID_KEY = 'BP4DF0BmcxCRMUu779YG5DlJdMQBwTC-w1JFOLTVyGwFp2RqY16uhIVkmuYm2V0RKI0BTKT-QTsjkialJZIWHBA';
+
+let mahadevServiceWorkerPromise = null;
+
+function getMahadevServiceWorkerRegistration() {
+    if (!('serviceWorker' in navigator)) {
+        return Promise.reject(new Error('Service Worker is not supported.'));
+    }
+
+    if (!mahadevServiceWorkerPromise) {
+        mahadevServiceWorkerPromise = navigator.serviceWorker
+            .register('/sw.js')
+            .then(async (registration) => {
+                await navigator.serviceWorker.ready;
+                window.mahadevServiceWorkerRegistration = registration;
+                console.log('🔱 Mahadev PWA + Messaging Service Worker Ready.');
+                return registration;
+            })
+            .catch((error) => {
+                mahadevServiceWorkerPromise = null;
+                throw error;
+            });
+    }
+
+    return mahadevServiceWorkerPromise;
+}
+
+// Register the same root-scope worker on every page using this common handler.
+getMahadevServiceWorkerRegistration().catch((error) => {
+    console.error('🔱 Service Worker Registration Error:', error);
+});
+
+async function subscribeForPanchang() {
+    try {
+        // Subscription is allowed only for an authenticated user.
+        const user = auth.currentUser;
+        if (!user || !user.uid || !user.email) {
+            console.warn('🔱 Please log in before enabling notifications.');
+            return false;
+        }
+
+        if (
+            !('Notification' in window) ||
+            !('serviceWorker' in navigator) ||
+            !('PushManager' in window)
+        ) {
+            console.warn('🔱 Push notifications are not supported in this browser.');
+            return false;
+        }
+
+        // Start the support check, then request permission immediately from
+        // the button action so the browser's user-gesture requirement is kept.
+        const messagingSupportPromise = isSupported();
+
+        let permission = Notification.permission;
+        if (permission === 'default') {
+            permission = await Notification.requestPermission();
+        }
+
+        if (permission !== 'granted') {
+            console.warn('🔱 Notification permission was not granted.');
+            return false;
+        }
+
+        if (!(await messagingSupportPromise)) {
+            console.warn('🔱 Firebase Messaging is not supported in this browser.');
+            return false;
+        }
+
+        const registration = await getMahadevServiceWorkerRegistration();
+        const messaging = getMessaging();
+
+        const token = await getToken(messaging, {
+            vapidKey: MAHADEV_VAPID_KEY,
+            serviceWorkerRegistration: registration
+        });
+
+        if (!token) {
+            throw new Error('FCM token generation failed.');
+        }
+
+        if (typeof window.saveTokenToDatabase !== 'function') {
+            throw new Error('Token database handler is unavailable.');
+        }
+
+        const saved = await window.saveTokenToDatabase(token);
+        if (!saved) {
+            throw new Error('FCM token could not be saved to Firestore.');
+        }
+
+        console.log('🔱 FCM Subscription Successful.');
+        return true;
+
+    } catch (error) {
+        console.error('🔱 FCM Subscription Error:', error);
+        return false;
+    }
+}
+
+// The future notification button will call this function.
+window.subscribeForPanchang = subscribeForPanchang;
+
+/* ==========================================
+   5. APPOINTMENT SYSTEM (VALIDATED + TELEGRAM ALERT)
    ========================================== */
 const appointmentForm = document.getElementById('consultation-form');
 
