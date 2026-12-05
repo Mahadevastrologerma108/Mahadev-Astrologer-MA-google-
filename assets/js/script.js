@@ -87,33 +87,90 @@ if (installBtn) {
     });
 }
 
+
 // ======================================================
-// 4. Notification Subscription Logic
+// 4. NOTIFICATION SUBSCRIPTION LOGIC
+// Firebase FCM + Single Service Worker
 // ======================================================
+
 async function subscribeForPanchang() {
-    if (!('serviceWorker' in navigator) || !('PushManager' in window)) return;
+
+    // 1. Browser support check
+    if (
+        !('serviceWorker' in navigator) ||
+        !('PushManager' in window) ||
+        !('Notification' in window)
+    ) {
+        console.warn("🔱 Push notifications are not supported.");
+        return false;
+    }
 
     try {
-        const permission = await Notification.requestPermission();
-        if (permission === 'granted') {
-            const messaging = firebase.messaging();
-            const token = await messaging.getToken({
-                vapidKey: 'BP4DF0BmcxCRMUu779YG5DlJdMQBwTC-w1JFOLTVyGwFp2RqY16uhIVkmuYm2V0RKI0BTKT-QTsjkialJZIWHBA'
-            });
 
-            if (token && window.saveTokenToDatabase) {
-                // Ye Handler.js ke function ko call karega
-                window.saveTokenToDatabase(token);
-            }
+        // 2. Google Login verification
+        const user = firebase.auth().currentUser;
+
+        if (!user || !user.uid || !user.email) {
+            console.warn("🔱 Google Login required for notifications.");
+            return false;
         }
+
+        // 3. Firebase Messaging check
+        const messaging = firebase.messaging();
+
+        // 4. Use the existing root Service Worker
+        const registration = await navigator.serviceWorker.ready;
+
+        if (!registration || !registration.active) {
+            throw new Error("Service Worker is not active.");
+        }
+
+        // 5. Ask permission only when this function is explicitly called
+        let permission = Notification.permission;
+
+        if (permission === 'default') {
+            permission = await Notification.requestPermission();
+        }
+
+        if (permission !== 'granted') {
+            console.warn("🔱 Notification permission not granted.");
+            return false;
+        }
+
+        // 6. Generate FCM token using the same /sw.js
+        const token = await messaging.getToken({
+            vapidKey: 'BP4DF0BmcxCRMUu779YG5DlJdMQBwTC-w1JFOLTVyGwFp2RqY16uhIVkmuYm2V0RKI0BTKT-QTsjkialJZIWHBA',
+            serviceWorkerRegistration: registration
+        });
+
+        if (!token) {
+            throw new Error("FCM token generation failed.");
+        }
+
+        // 7. Save token through existing Firebase Handler
+        if (typeof window.saveTokenToDatabase !== 'function') {
+            throw new Error("Token database handler is unavailable.");
+        }
+
+        const saved = await window.saveTokenToDatabase(token);
+
+        if (!saved) {
+            throw new Error("FCM token could not be saved.");
+        }
+
+        console.log("🔱 FCM Subscription Successful.");
+        return true;
+
     } catch (error) {
-        console.error('🔱 Push Error:', error);
+
+        console.error("🔱 Push Subscription Error:", error);
+        return false;
+
     }
 }
 
-window.addEventListener('appinstalled', () => {
-    setTimeout(subscribeForPanchang, 3000);
-});
+// Make function available for the future notification button
+window.subscribeForPanchang = subscribeForPanchang;
 
 // ======================================================
 // 5. Bot Window Toggle Logic
