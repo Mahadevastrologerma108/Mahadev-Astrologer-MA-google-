@@ -650,7 +650,7 @@ function updateAuthUI(user) {
             ${langSwitcherHTML}
             <div style="display:flex; align-items:center; gap:6px; margin-right:10px;">
                 ${photo}
-                <span class="user-welcome">PRANAM, ${displayDisplayName}</span>
+                <span class="user-welcome">Namaste, ${displayDisplayName}</span>
             </div>
             <button onclick="window.logoutUser()" class="logout-btn-minimal">LOGOUT</button>
         `;
