@@ -787,7 +787,7 @@ function updateAuthUI(user) {
 
 function startAuthObserver() {
     onAuthStateChanged(auth, (user) => {
-        updateAuthUI(user);
+        console.log("🔱 Auth Test:", user ? user.uid : "NOT LOGGED IN"); updateAuthUI(user);
     });
 }
 
