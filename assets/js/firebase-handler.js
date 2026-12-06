@@ -204,12 +204,12 @@ window.subscribeForPanchang = subscribeForPanchang;
 window.updateNotificationButtonUI = function () {
     if (!("Notification" in window)) return;
 
-    let buttonText = "🔔 Enable Notifications";
+    let buttonText = "🔔 Subscribe";
 
     if (Notification.permission === "granted") {
-        buttonText = "🔔 Notifications Allowed";
+        buttonText = "🔔 Subscribed";
     } else if (Notification.permission === "denied") {
-        buttonText = "🔔 Notifications Blocked";
+        buttonText = "🔔 Permission Blocked";
     }
 
     document.querySelectorAll(
@@ -783,7 +783,7 @@ const notificationButtonHTML = `
             cursor: pointer;
             margin: 5px;
         ">
-        🔔 Enable Notifications
+        🔔 Subscribe
     </button>
 `;
 
