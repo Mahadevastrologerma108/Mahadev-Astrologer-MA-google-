@@ -4,6 +4,7 @@ window.pageTranslations = {
         "pan_intro_h1": "Today's Panchang & Vedic Calculations",
         "pan_intro_p": "Panchang holds special significance in Vedic Astrology. It is a precise combination of Tithi, Nakshatra, Yoga, Karana, and Var. Through this special Panchang by Mahadev Astrologer MA, you can get accurate information on daily auspicious Muhurats, Rahukaal, and Choghadiya. Our aim is to make you aware of the correct cycle of time by the grace of Mahadev, so that you can make every endeavor successful and auspicious.",
        // In keys ko HTML ke data-key se match kiya gaya hai
+"mas": "Maas",
 "tithi": "Tithi",
 "nakshatra": "Nakshatra",
 "yoga": "Yoga",
@@ -70,6 +71,7 @@ window.pageTranslations = {
         "ins_panchang_title": "दैनिक पंचांग 2026",
         "pan_intro_h1": "आज का पंचांग और वैदिक गणना",
         "pan_intro_p": "वैदिक ज्योतिष में पंचांग का विशेष महत्व है। यह तिथि, नक्षत्र, योग, करण और वार का सटीक मेल है। <strong>Mahadev Astrologer MA</strong> के इस विशेष पंचांग के माध्यम से आप दैनिक शुभ मुहूर्त, राहुकाल और चौघड़िया की सटीक जानकारी प्राप्त कर सकते हैं। हमारा उद्देश्य महादेव की कृपा से आपको समय के सही चक्र से अवगत कराना है, ताकि आप अपने प्रत्येक कार्य को सफल और मंगलमय बना सकें।",
+       "mas": "मास",
        "tithi": "तिथि",
        "nakshatra": "नक्षत्र",
        "yoga": "योग",
