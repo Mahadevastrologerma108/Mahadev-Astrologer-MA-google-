@@ -199,6 +199,48 @@ async function subscribeForPanchang() {
 
 // The future notification button will call this function.
 window.subscribeForPanchang = subscribeForPanchang;
+// 🔔 MAHADEV - Notification Button Handler
+
+window.updateNotificationButtonUI = function () {
+    if (!("Notification" in window)) return;
+
+    let buttonText = "🔔 Enable Notifications";
+
+    if (Notification.permission === "granted") {
+        buttonText = "🔔 Notifications Allowed";
+    } else if (Notification.permission === "denied") {
+        buttonText = "🔔 Notifications Blocked";
+    }
+
+    document.querySelectorAll(
+        "#notification-display-desktop button, #notification-display-mobile button"
+    ).forEach(button => {
+        button.textContent = buttonText;
+    });
+};
+
+window.handleNotificationSubscribe = async function () {
+    const buttons = document.querySelectorAll(
+        "#notification-display-desktop button, #notification-display-mobile button"
+    );
+
+    buttons.forEach(button => {
+        button.disabled = true;
+        button.textContent = "Please wait...";
+    });
+
+    try {
+        await window.subscribeForPanchang();
+    } catch (error) {
+        console.error("🔔 Notification Button Error:", error);
+    } finally {
+        buttons.forEach(button => {
+            button.disabled = false;
+        });
+
+        window.updateNotificationButtonUI();
+    }
+};
 
 /* ==========================================
    5. APPOINTMENT SYSTEM (VALIDATED + TELEGRAM ALERT)
@@ -723,6 +765,27 @@ window.changeLang = (lang) => {
 function updateAuthUI(user) {
     const desktopContainer = document.getElementById('user-display-desktop');
     const mobileContainer = document.getElementById('user-display-mobile');
+    // 🔔 Notification UI Containers
+const notificationDesktop = document.getElementById('notification-display-desktop');
+const notificationMobile = document.getElementById('notification-display-mobile');
+
+// 🔔 Notification Button HTML
+const notificationButtonHTML = `
+    <button
+        onclick="window.handleNotificationSubscribe()"
+        style="
+            background: linear-gradient(135deg, #d4af37, #f5d76e);
+            color: #111;
+            border: none;
+            border-radius: 20px;
+            padding: 9px 15px;
+            font-weight: 600;
+            cursor: pointer;
+            margin: 5px;
+        ">
+        🔔 Enable Notifications
+    </button>
+`;
 
     if (!desktopContainer && !mobileContainer) {
         setTimeout(() => updateAuthUI(user), 300);
@@ -769,6 +832,18 @@ function updateAuthUI(user) {
 
         if (desktopContainer) desktopContainer.innerHTML = loggedInHTML;
         if (mobileContainer) mobileContainer.innerHTML = loggedInHTML;
+       // 🔔 Show Notification Button Only for Logged-in Users
+if (notificationDesktop) {
+    notificationDesktop.innerHTML = notificationButtonHTML;
+}
+
+if (notificationMobile) {
+    notificationMobile.innerHTML = notificationButtonHTML;
+}
+       // 🔔 Update button according to browser permission
+if (typeof window.updateNotificationButtonUI === "function") {
+    window.updateNotificationButtonUI();
+}
 
         if (isAdmin && typeof window.loadTestimonials === 'function') {
             window.loadTestimonials();
@@ -777,6 +852,14 @@ function updateAuthUI(user) {
     } else {
         localStorage.removeItem("userEmail");
         localStorage.removeItem('isAdmin');
+       // 🔔 Hide Notification Button When Logged Out
+if (notificationDesktop) {
+    notificationDesktop.innerHTML = "";
+}
+
+if (notificationMobile) {
+    notificationMobile.innerHTML = "";
+}
 
         const loggedOutHTML = `${langSwitcherHTML}<button onclick="window.loginWithGoogle()" class="auth-btn-divine">🔱 LOGIN</button>`;
 
