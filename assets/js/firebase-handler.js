@@ -652,15 +652,14 @@ window.loadMyPendingFeedbacks = async function() {
     }
 
     try {
-        const q = query(
-            collection(db, "feedbacks"),
-            where("userId", "==", user.uid)
-        );
+       const q = query(
+    collection(db, "feedbacks"),
+    where("userId", "==", user.uid),
+    where("status", "==", "pending")
+);
 
         const snap = await getDocs(q);
-        const pendingDocs = snap.docs.filter(
-            d => d.data().status === "pending"
-        );
+        const pendingDocs = snap.docs; 
 
         if (!pendingDocs.length) {
             container.innerHTML = "";
