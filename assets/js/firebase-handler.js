@@ -718,9 +718,10 @@ window.editMyFeedback = async function(feedbackId) {
 
     try {
         const snap = await getDocs(query(
-            collection(db, "feedbacks"),
-            where("userId", "==", user.uid)
-        ));
+    collection(db, "feedbacks"),
+    where("userId", "==", user.uid),
+    where("status", "==", "pending")
+));
 
         const ownDoc = snap.docs.find(d => d.id === feedbackId);
 
