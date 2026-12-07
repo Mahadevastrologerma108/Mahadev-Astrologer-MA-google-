@@ -1,18 +1,51 @@
 window.dailyHoroscope = {
-  lastUpdated: "2026-12-06T06:00:00Z",
+  lastUpdated: "2026-12-07T06:00:00Z",
   source: "MAHADEV ASTROLOGER MA - Divine Wisdom Lab",
   methodology: "Vedic Astrology Planetary Transits & Daily Lunar Sign Shift Analysis",
 
   aries: {
     meta: {
-      planetaryPosition: "चंद्रमा का दशम कर्म और राज्य भाव (मकर राशि) में अत्यंत शुभ गोचर",
+      planetaryPosition: "चंद्रमा का एकादश लाभ भाव (कुंभ राशि) में अत्यंत मंगलकारी गोचर",
       predictionPower: "98%",
       expertNote: { 
-        hi: "मकर राशि में चंद्रमा का दशम भाव में गोचर आपके कार्यक्षेत्र में अपार मान-सम्मान, अधिकार और गौरव प्रदान करेगा। आपके कर्मठ स्वभाव, नेतृत्व क्षमता और अद्वितीय कार्यशैली की सर्वत्र प्रशंसा होगी। आज का दिन महान सफलताओं का सूचक है।", 
-        en: "The transit of the Moon in Capricorn in the tenth house will provide you with immense honor, authority, and glory in the workplace. Your diligent nature, leadership capacity, and unique working style will be universally praised. Today is an indicator of great successes." 
+        hi: "कुंभ राशि में चंद्रमा का एकादश भाव में गोचर आय के नवीन और उत्कृष्ट स्रोत उत्पन्न करेगा। आज आपकी सभी चिरकालिक महत्वाकांक्षाओं और मनोरथों की पूर्ति होने के प्रबल योग निर्मित हो रहे हैं। भाग्य का आपको अप्रत्याशित सहयोग प्राप्त होगा।", 
+        en: "The transit of the Moon in Aquarius in the eleventh house will generate new and excellent sources of income. Strong yogas are being formed today for the fulfillment of all your long-standing ambitions and wishes. You will receive unexpected support from destiny." 
       }
     },
-    ratings: { health: 5, wealth: 5, love: 4, career: 5 },
+    ratings: { health: 5, wealth: 5, love: 5, career: 5 },
+    career: {
+      hi: "कार्यक्षेत्र में वरिष्ठ अधिकारियों और मित्रों का पूर्ण समर्थन प्राप्त होने से आपके सभी लंबित कार्य तीव्र गति से पूर्ण होंगे। पूर्व में किए गए कठिन परिश्रम का आज आपको सर्वोत्कृष्ट आर्थिक फल और समाज में अपार सम्मान प्राप्त होगा।",
+      en: "With the full support of senior officials and friends in the workspace, all your pending tasks will be completed at a rapid pace. Today you will receive the most outstanding financial rewards and immense honor in society for your past hard work."
+    },
+    love: {
+      hi: "सामाजिक समारोहों और मांगलिक आयोजनों में भाग लेने से आपकी ख्याति और सम्मान में अपार वृद्धि होगी। मित्रों और आत्मीय जनों के साथ अत्यंत उल्लासपूर्ण समय व्यतीत होगा। दांपत्य जीवन में अपार स्नेह और समर्पण की भावना जाग्रत रहेगी।",
+      en: "Participating in social gatherings and auspicious events will immensely increase your fame and respect. Highly joyful time will be spent with friends and loved ones. The feeling of immense affection and dedication will remain awakened in married life."
+    },
+    health: {
+      hi: "आपका शारीरिक आरोग्य अत्यंत उत्तम और स्फूर्तिदायक रहेगा, जिससे आप पूर्णतः ऊर्जावान बने रहेंगे। अपनी सकारात्मक ऊर्जा का सदुपयोग रचनात्मक कार्यों और समाज कल्याण में अवश्य करें। उत्तम स्वास्थ्य हेतु दिनचर्या को अनुशासित रखें।",
+      en: "Your physical well-being will remain exceptionally excellent and invigorating, keeping you fully energetic. Must utilize your positive energy in creative works and social welfare. Keep your daily routine disciplined for excellent health."
+    },
+    remedy: {
+      hi: "भगवान श्री हनुमान जी की आराधना करें और उन्हें चमेली के तेल में सिंदूर मिलाकर चोला चढ़ाएं।",
+      en: "Worship Lord Hanuman and offer Him a Chola using vermilion mixed with jasmine oil."
+    },
+    luckyColor: { hi: "रक्त वर्ण (Blood Red)", en: "Blood Red" },
+    luckyNumber: "9",
+    luckyTime: { hi: "प्रातः 10:30 से 12:00", en: "10:30 AM to 12:00 PM" },
+    luckyDate: "December 7, 2026",
+    tagline: { hi: "श्रेष्ठ महत्वाकांक्षाएं और शुभ कर्म जीवन को ऊंचाइयों तक ले जाते हैं।", en: "Superior ambitions and auspicious deeds take life to the heights." }
+  },
+
+  taurus: {
+    meta: {
+      planetaryPosition: "चंद्रमा का दशम कर्म और राज्य भाव में गौरवशाली प्रवेश",
+      predictionPower: "97%",
+      expertNote: { 
+        hi: "दशम कर्म भाव में चंद्रमा का ओजस्वी गोचर कार्यक्षेत्र में आपको अपार मान-सम्मान, पदोन्नति और गौरव प्रदान करेगा। आपके कर्मठ स्वभाव, प्रशासनिक क्षमता और अद्वितीय कार्यशैली की सर्वत्र प्रशंसा होगी। आज का दिन महान सफलताओं का सूचक है।", 
+        en: "The vigorous transit of the Moon in the tenth house of karma will provide you with immense honor, promotion, and glory in the workplace. Your diligent nature, administrative capacity, and unique working style will be universally praised. Today is an indicator of great successes." 
+      }
+    },
+    ratings: { health: 4, wealth: 5, love: 4, career: 5 },
     career: {
       hi: "नौकरीपेशा जातकों को कार्यस्थल पर नवीन पदोन्नति अथवा अत्यंत महत्वपूर्ण दायित्व प्राप्त होने के प्रबल योग हैं। व्यावसायिक दृष्टिकोण से नई और दूरगामी परियोजनाओं का शुभारंभ करने हेतु यह समय अत्यंत शुभ, अनुकूल और फलदायी है।",
       en: "There are strong yogas for employed natives to receive new promotions or highly important responsibilities at the workplace. From a business perspective, this time is highly auspicious, favorable, and fruitful for launching new and far-reaching projects."
@@ -26,19 +59,19 @@ window.dailyHoroscope = {
       en: "Even amidst the extreme busyness of work and responsibilities, your physical health will remain completely favorable to you. You must spend some time in meditation practice for mental rest and peace. A sattvic diet will prove highly beneficial for you."
     },
     remedy: {
-      hi: "भगवान श्री हनुमान जी की आराधना करें और मस्तक पर लाल चंदन का तिलक धारण करें।",
-      en: "Worship Lord Hanuman and wear a tilak of red sandalwood on your forehead."
+      hi: "माता लक्ष्मी की वंदना करें और उन्हें कमल का पुष्प तथा सुगन्धित इत्र अर्पित करें।",
+      en: "Pray to Goddess Lakshmi and offer a lotus flower and fragrant perfume to Her."
     },
-    luckyColor: { hi: "रक्त वर्ण (Blood Red)", en: "Blood Red" },
-    luckyNumber: "9",
+    luckyColor: { hi: "श्वेत (White)", en: "White" },
+    luckyNumber: "6",
     luckyTime: { hi: "दोपहर 12:00 से 01:30", en: "12:00 PM to 01:30 PM" },
-    luckyDate: "December 6, 2026",
+    luckyDate: "December 7, 2026",
     tagline: { hi: "कर्मनिष्ठा और श्रेष्ठ नेतृत्व जीवन को सदैव प्रकाशित करते हैं।", en: "Devotion to work and superior leadership always illuminate life." }
   },
 
-  taurus: {
+  gemini: {
     meta: {
-      planetaryPosition: "चंद्रमा का नवम भाग्य और धर्म भाव में मंगलकारी गोचर",
+      planetaryPosition: "चंद्रमा का नवम भाग्य और धर्म भाव में शुभ संचरण",
       predictionPower: "95%",
       expertNote: { 
         hi: "नवम भाग्य भाव में चंद्रमा का शुभ गोचर ईश्वरीय कृपा से आपके सफलता के सभी मार्ग प्रशस्त करेगा। धर्म, आध्यात्म, दर्शन और उच्च विद्या की ओर आपकी रुचि में अत्यंत वृद्धि होगी। भाग्य का आपको पूर्ण और सकारात्मक सहयोग प्राप्त होगा।", 
@@ -59,17 +92,17 @@ window.dailyHoroscope = {
       en: "Your mind will remain completely calm, happy, and absorbed in devotion to the divine power. Regularly consume only a sattvic diet for excellent physical and mental well-being. The practice of meditation and pranayama will continuously awaken your inner consciousness."
     },
     remedy: {
-      hi: "भगवान श्री हरि विष्णु को श्वेत पुष्प अर्पित करें और श्री सूक्त का पाठ करें।",
-      en: "Offer white flowers to Lord Shri Hari Vishnu and recite the Shree Sukta."
+      hi: "भगवान श्री गणेश को दूर्वा अर्पित करें और ॐ गं गणपतये नमः का 108 बार जप करें।",
+      en: "Offer Durva to Lord Shri Ganesha and chant Om Gam Ganapataye Namah 108 times."
     },
-    luckyColor: { hi: "श्वेत (White)", en: "White" },
-    luckyNumber: "6",
+    luckyColor: { hi: "हरा (Green)", en: "Green" },
+    luckyNumber: "5",
     luckyTime: { hi: "प्रातः 09:30 से 11:00", en: "09:30 AM to 11:00 AM" },
-    luckyDate: "December 6, 2026",
+    luckyDate: "December 7, 2026",
     tagline: { hi: "धर्म का आचरण ही श्रेष्ठ भाग्य का वास्तविक निर्माता है।", en: "The practice of righteousness is the true creator of excellent destiny." }
   },
 
-  gemini: {
+  cancer: {
     meta: {
       planetaryPosition: "चंद्रमा का अष्टम आयु और गुप्त भाव में शोधपरक गोचर",
       predictionPower: "90%",
@@ -92,23 +125,23 @@ window.dailyHoroscope = {
       en: "Any disorder related to the stomach, digestive system, or feet may arise, hence remain fully vigilant. For excellent health, take only easily digestible and sattvic food, and give supreme priority to physical rest. You will gain boundless mental strength from pranayama."
     },
     remedy: {
-      hi: "भगवान श्री गणेश को दूर्वा अर्पित करें और ॐ गं गणपतये नमः का 108 बार जप करें।",
-      en: "Offer Durva to Lord Shri Ganesha and chant Om Gam Ganapataye Namah 108 times."
+      hi: "भगवान शिव का जलाभिषेक करें और शिवलिंग पर चंदन का लेप लगाएं।",
+      en: "Perform Jalabhishek of Lord Shiva and apply sandalwood paste on the Shivling."
     },
-    luckyColor: { hi: "हरा (Green)", en: "Green" },
-    luckyNumber: "5",
+    luckyColor: { hi: "रजत (Silver)", en: "Silver" },
+    luckyNumber: "2",
     luckyTime: { hi: "दोपहर 03:00 से 04:30", en: "03:00 PM to 04:30 PM" },
-    luckyDate: "December 6, 2026",
+    luckyDate: "December 7, 2026",
     tagline: { hi: "असीम धैर्य और आत्म-संयम ही मनुष्य की सबसे बड़ी शक्ति हैं।", en: "Boundless patience and self-restraint are the greatest strengths of a human being." }
   },
 
-  cancer: {
+  leo: {
     meta: {
       planetaryPosition: "चंद्रमा का सप्तम जाया भाव में शुभ और फलदायी गोचर",
       predictionPower: "97%",
       expertNote: { 
-        hi: "सप्तम जाया भाव में चंद्रमा का मंगलकारी प्रवेश दांपत्य जीवन और व्यावसायिक साझेदारियों के लिए अत्यंत शुभ और फलदायी है। आपका सकारात्मक दृष्टिकोण और मधुर व्यवहार आज सफलता के नवीन और गौरवशाली द्वार खोलेगा।", 
-        en: "The auspicious entry of the Moon into the seventh house of spouse is highly favorable and fruitful for married life and business partnerships. Your positive attitude and sweet behavior will open new and glorious doors of success today." 
+        hi: "सप्तम जाया भाव में चंद्रमा का मंगलकारी प्रवेश दांपत्य जीवन और व्यावसायिक साझेदारियों के लिए अत्यंत शुभ और फलदायी है। आपका सकारात्मक दृष्टिकोण और मधुर व्यवहार आज सफलता के नवीन और गौरवशाली द्वार खोलेगा। सामाजिक प्रतिष्ठा में वृद्धि होगी।", 
+        en: "The auspicious entry of the Moon into the seventh house of spouse is highly favorable and fruitful for married life and business partnerships. Your positive attitude and sweet behavior will open new and glorious doors of success today. Social prestige will increase." 
       }
     },
     ratings: { health: 5, wealth: 4, love: 5, career: 4 },
@@ -125,17 +158,17 @@ window.dailyHoroscope = {
       en: "Due to mental happiness and inner joy, your physical health will remain exceptionally excellent throughout the day. The continuous flow of positive energy will keep you fully agile, enthusiastic, and efficient. Nature observation will keep the mind cheerful."
     },
     remedy: {
-      hi: "भगवान शिव का जलाभिषेक करें और शिवलिंग पर चंदन का लेप लगाएं।",
-      en: "Perform Jalabhishek of Lord Shiva and apply sandalwood paste on the Shivling."
+      hi: "भगवान सूर्य नारायण को तांबे के पात्र से अर्घ्य दें और आदित्य हृदय स्तोत्र का पाठ करें।",
+      en: "Offer Arghya to Lord Surya Narayan from a copper vessel and recite the Aditya Hridaya Stotra."
     },
-    luckyColor: { hi: "रजत (Silver)", en: "Silver" },
-    luckyNumber: "2",
-    luckyTime: { hi: "प्रातः 07:00 से 08:30", en: "07:00 AM to 08:30 AM" },
-    luckyDate: "December 6, 2026",
+    luckyColor: { hi: "स्वर्णिम (Golden)", en: "Golden" },
+    luckyNumber: "1",
+    luckyTime: { hi: "प्रातः 11:30 से 01:00", en: "11:30 AM to 01:00 PM" },
+    luckyDate: "December 7, 2026",
     tagline: { hi: "आपसी विश्वास और सहयोग ही श्रेष्ठ संबंधों की सच्ची नींव हैं।", en: "Mutual trust and cooperation are the true foundation of superior relationships." }
   },
 
-  leo: {
+  virgo: {
     meta: {
       planetaryPosition: "चंद्रमा का षष्ठम रिपु भाव में पराक्रमी प्रवेश",
       predictionPower: "96%",
@@ -158,17 +191,17 @@ window.dailyHoroscope = {
       en: "Pay special attention to strengthening your immunity to maintain excellent health. Make regular exercise, yoga postures, and pranayama an essential part of your daily routine. Following the seasonal regimen will be extremely excellent for you."
     },
     remedy: {
-      hi: "भगवान सूर्य नारायण को तांबे के पात्र से अर्घ्य दें और आदित्य हृदय स्तोत्र का पाठ करें।",
-      en: "Offer Arghya to Lord Surya Narayan from a copper vessel and recite the Aditya Hridaya Stotra."
+      hi: "माता सरस्वती की वंदना करें और गाय को हरा चारा खिलाएं।",
+      en: "Pray to Mother Saraswati and feed green fodder to a cow."
     },
-    luckyColor: { hi: "स्वर्णिम (Golden)", en: "Golden" },
-    luckyNumber: "1",
-    luckyTime: { hi: "दोपहर 01:30 से 03:00", en: "01:30 PM to 03:00 PM" },
-    luckyDate: "December 6, 2026",
+    luckyColor: { hi: "हल्का हरा (Light Green)", en: "Light Green" },
+    luckyNumber: "5",
+    luckyTime: { hi: "दोपहर 02:00 से 03:30", en: "02:00 PM to 03:30 PM" },
+    luckyDate: "December 7, 2026",
     tagline: { hi: "अनुशासन और निरंतर परिश्रम से प्रत्येक बाधा को पार किया जा सकता है।", en: "Every obstacle can be overcome with discipline and continuous hard work." }
   },
 
-  virgo: {
+  libra: {
     meta: {
       planetaryPosition: "चंद्रमा का पंचम विद्या, बुद्धि और संतान भाव में शुभ संचार",
       predictionPower: "98%",
@@ -191,17 +224,17 @@ window.dailyHoroscope = {
       en: "You will remain mentally extremely active, alert, and cheerful, which will have a positive impact on your body. Physical well-being will remain completely favorable to you, yet the practice of meditation will provide you with boundless peace and supreme inner strength."
     },
     remedy: {
-      hi: "माता सरस्वती की वंदना करें और गाय को हरा चारा खिलाएं।",
-      en: "Pray to Mother Saraswati and feed green fodder to a cow."
+      hi: "श्री लक्ष्मी नारायण की पूजा करें और किसी निर्धन व्यक्ति को अन्न का दान करें।",
+      en: "Worship Shri Lakshmi Narayan and donate food to a poor person."
     },
-    luckyColor: { hi: "हल्का हरा (Light Green)", en: "Light Green" },
-    luckyNumber: "5",
-    luckyTime: { hi: "प्रातः 10:30 से 12:00", en: "10:30 AM to 12:00 PM" },
-    luckyDate: "December 6, 2026",
+    luckyColor: { hi: "गुलाबी (Pink)", en: "Pink" },
+    luckyNumber: "6",
+    luckyTime: { hi: "प्रातः 08:30 से 10:00", en: "08:30 AM to 10:00 AM" },
+    luckyDate: "December 7, 2026",
     tagline: { hi: "बौद्धिक स्पष्टता और रचनात्मकता ही जीवन का वास्तविक धन है।", en: "Intellectual clarity and creativity are the real wealth of life." }
   },
 
-  libra: {
+  scorpio: {
     meta: {
       planetaryPosition: "चंद्रमा का चतुर्थ सुख और माता भाव में गोचर",
       predictionPower: "96%",
@@ -224,17 +257,17 @@ window.dailyHoroscope = {
       en: "Keep yourself entirely away from any kind of mental stress and anxieties, and give supreme importance to adequate rest. To maintain excellent heart and chest health, adopt a sattvic lifestyle and pranayama in your conduct."
     },
     remedy: {
-      hi: "श्री लक्ष्मी नारायण की पूजा करें और किसी निर्धन व्यक्ति को अन्न का दान करें।",
-      en: "Worship Shri Lakshmi Narayan and donate food to a poor person."
+      hi: "बजरंग बाण का पूर्ण श्रद्धाभाव से पाठ करें और हनुमान जी को लाल पुष्प अर्पित करें।",
+      en: "Recite the Bajrang Baan with full devotion and offer red flowers to Lord Hanuman."
     },
-    luckyColor: { hi: "गुलाबी (Pink)", en: "Pink" },
-    luckyNumber: "6",
-    luckyTime: { hi: "शाम 04:30 से 06:00", en: "04:30 PM to 06:00 PM" },
-    luckyDate: "December 6, 2026",
+    luckyColor: { hi: "रक्त वर्ण (Blood Red)", en: "Blood Red" },
+    luckyNumber: "9",
+    luckyTime: { hi: "दोपहर 01:30 से 03:00", en: "01:30 PM to 03:00 PM" },
+    luckyDate: "December 7, 2026",
     tagline: { hi: "पारिवारिक सुख और मानसिक शांति ही परम सुख का आधार हैं।", en: "Family happiness and mental peace are the foundation of supreme happiness." }
   },
 
-  scorpio: {
+  sagittarius: {
     meta: {
       planetaryPosition: "चंद्रमा का तृतीय पराक्रम और भ्रातृ भाव में ऊर्जावान गोचर",
       predictionPower: "97%",
@@ -257,17 +290,17 @@ window.dailyHoroscope = {
       en: "Your physical strength, enthusiasm, and mental agility will be at an extremely high level today. Use your energy only in creative and positive works. Regular practice of pranayama will further strengthen your vitality."
     },
     remedy: {
-      hi: "बजरंग बाण का पूर्ण श्रद्धाभाव से पाठ करें और हनुमान जी को लाल पुष्प अर्पित करें।",
-      en: "Recite the Bajrang Baan with full devotion and offer red flowers to Lord Hanuman."
+      hi: "भगवान श्री हरि विष्णु को पीले पुष्प अर्पित करें और विष्णु कवच का पाठ करें।",
+      en: "Offer yellow flowers to Lord Shri Hari Vishnu and recite the Vishnu Kavach."
     },
-    luckyColor: { hi: "रक्त वर्ण (Blood Red)", en: "Blood Red" },
-    luckyNumber: "9",
-    luckyTime: { hi: "प्रातः 08:30 से 10:00", en: "08:30 AM to 10:00 AM" },
-    luckyDate: "December 6, 2026",
+    luckyColor: { hi: "पीला (Yellow)", en: "Yellow" },
+    luckyNumber: "3",
+    luckyTime: { hi: "प्रातः 10:30 से 12:00", en: "10:30 AM to 12:00 PM" },
+    luckyDate: "December 7, 2026",
     tagline: { hi: "असीम साहस और उत्कृष्ट संवाद कौशल ही विजय के प्रमुख अस्त्र हैं।", en: "Boundless courage and excellent communication skills are the main weapons of victory." }
   },
 
-  sagittarius: {
+  capricorn: {
     meta: {
       planetaryPosition: "चंद्रमा का द्वितीय धन और कुटुंब भाव में शुभ संचरण",
       predictionPower: "98%",
@@ -290,17 +323,17 @@ window.dailyHoroscope = {
       en: "For excellent physical well-being, you should consume only easily digestible and sattvic food. Maintain complete vigilance regarding the health of your mouth, eyes, and throat. Adequate water intake will keep your energy balanced all day."
     },
     remedy: {
-      hi: "भगवान श्री हरि विष्णु को पीले पुष्प अर्पित करें और विष्णु कवच का पाठ करें।",
-      en: "Offer yellow flowers to Lord Shri Hari Vishnu and recite the Vishnu Kavach."
+      hi: "शनिदेव की आराधना करें और पीपल के वृक्ष के समीप तिल के तेल का दीपक प्रज्वलित करें।",
+      en: "Worship Lord Shani and light a sesame oil lamp near a Peepal tree."
     },
-    luckyColor: { hi: "पीला (Yellow)", en: "Yellow" },
-    luckyNumber: "3",
-    luckyTime: { hi: "दोपहर 01:30 से 03:00", en: "01:30 PM to 03:00 PM" },
-    luckyDate: "December 6, 2026",
+    luckyColor: { hi: "नीला (Blue)", en: "Blue" },
+    luckyNumber: "8",
+    luckyTime: { hi: "प्रातः 09:30 से 11:00", en: "09:30 AM to 11:00 AM" },
+    luckyDate: "December 7, 2026",
     tagline: { hi: "मधुर वाणी और वैचारिक स्पष्टता ही धन प्राप्ति के सर्वोच्च साधन हैं।", en: "Sweet speech and ideological clarity are the supreme means of acquiring wealth." }
   },
 
-  capricorn: {
+  aquarius: {
     meta: {
       planetaryPosition: "चंद्रमा का आपकी अपनी राशि (लग्न) में ओजस्वी और प्रभावशाली गोचर",
       predictionPower: "98%",
@@ -323,17 +356,17 @@ window.dailyHoroscope = {
       en: "You will experience yourself as physically fully agile, healthy, and mentally alert. To stabilize excellent health, include morning yoga and walks in your daily routine. Positive energy will keep you cheerful all day."
     },
     remedy: {
-      hi: "शनिदेव की आराधना करें और पीपल के वृक्ष के समीप तिल के तेल का दीपक प्रज्वलित करें।",
-      en: "Worship Lord Shani and light a sesame oil lamp near a Peepal tree."
+      hi: "शिव पंचाक्षर मंत्र (ॐ नमः शिवाय) का जप करें और शिवलिंग पर जल अर्पित करें।",
+      en: "Chant the Shiva Panchakshara Mantra (Om Namah Shivaya) and offer water on the Shivling."
     },
-    luckyColor: { hi: "नीला (Blue)", en: "Blue" },
-    luckyNumber: "8",
-    luckyTime: { hi: "शाम 05:00 से 06:30", en: "05:00 PM to 06:30 PM" },
-    luckyDate: "December 6, 2026",
+    luckyColor: { hi: "गहरा नीला (Dark Blue)", en: "Dark Blue" },
+    luckyNumber: "4",
+    luckyTime: { hi: "प्रातः 07:00 से 08:30", en: "07:00 AM to 08:30 AM" },
+    luckyDate: "December 7, 2026",
     tagline: { hi: "सकारात्मक विचार और उत्कृष्ट कर्म ही उज्ज्वल भविष्य का निर्माण करते हैं।", en: "Positive thoughts and excellent deeds create a bright future." }
   },
 
-  aquarius: {
+  pisces: {
     meta: {
       planetaryPosition: "चंद्रमा का द्वादश व्यय और मोक्ष भाव में आध्यात्मिक गोचर",
       predictionPower: "91%",
@@ -356,46 +389,13 @@ window.dailyHoroscope = {
       en: "Take refuge in meditation, yoga, and solitude to accumulate mental peace and energy. Due to incomplete sleep, you may experience mild physical fatigue, hence make adequate rest your supreme priority."
     },
     remedy: {
-      hi: "शिव पंचाक्षर मंत्र (ॐ नमः शिवाय) का जप करें और शिवलिंग पर जल अर्पित करें।",
-      en: "Chant the Shiva Panchakshara Mantra (Om Namah Shivaya) and offer water on the Shivling."
-    },
-    luckyColor: { hi: "गहरा नीला (Dark Blue)", en: "Dark Blue" },
-    luckyNumber: "4",
-    luckyTime: { hi: "दोपहर 03:00 से 04:30", en: "03:00 PM to 04:30 PM" },
-    luckyDate: "December 6, 2026",
-    tagline: { hi: "आंतरिक शांति और आत्ममंथन ही जीवन का सबसे अमूल्य कोष है।", en: "Inner peace and introspection are the most invaluable treasury of life." }
-  },
-
-  pisces: {
-    meta: {
-      planetaryPosition: "चंद्रमा का एकादश लाभ भाव में अत्यंत मंगलकारी संचरण",
-      predictionPower: "98%",
-      expertNote: { 
-        hi: "एकादश भाव में चंद्रमा का अत्यंत शुभ गोचर आय के नवीन और उत्कृष्ट स्रोत उत्पन्न करेगा। आज आपकी सभी चिरकालिक महत्वाकांक्षाओं और मनोरथों की पूर्ति होने के प्रबल योग निर्मित हो रहे हैं। भाग्य का आपको अप्रत्याशित सहयोग मिलेगा।", 
-        en: "The highly auspicious transit of the Moon in the eleventh house will generate new and excellent sources of income. Strong yogas are being formed today for the fulfillment of all your long-standing ambitions and wishes. You will get unexpected support from destiny." 
-      }
-    },
-    ratings: { health: 5, wealth: 5, love: 5, career: 5 },
-    career: {
-      hi: "कार्यक्षेत्र में वरिष्ठ अधिकारियों और मित्रों का पूर्ण समर्थन प्राप्त होने से आपके सभी लंबित कार्य तीव्र गति से पूर्ण होंगे। पूर्व में किए गए कठिन परिश्रम का आज आपको सर्वोत्कृष्ट आर्थिक फल और समाज में अपार सम्मान प्राप्त होगा।",
-      en: "With the full support of senior officials and friends in the workspace, all your pending tasks will be completed at a rapid pace. Today you will receive the most outstanding financial rewards and immense honor in society for your past hard work."
-    },
-    love: {
-      hi: "सामाजिक समारोहों और मांगलिक आयोजनों में भाग लेने से आपकी ख्याति और सम्मान में अपार वृद्धि होगी। मित्रों और आत्मीय जनों के साथ अत्यंत उल्लासपूर्ण समय व्यतीत होगा। दांपत्य जीवन में अपार स्नेह और समर्पण की भावना जाग्रत रहेगी।",
-      en: "Participating in social gatherings and auspicious events will immensely increase your fame and respect. Highly joyful time will be spent with friends and loved ones. The feeling of immense affection and dedication will remain awakened in married life."
-    },
-    health: {
-      hi: "आपका शारीरिक आरोग्य अत्यंत उत्तम और स्फूर्तिदायक रहेगा, जिससे आप पूर्णतः ऊर्जावान बने रहेंगे। अपनी सकारात्मक ऊर्जा का सदुपयोग रचनात्मक कार्यों और समाज कल्याण में अवश्य करें। उत्तम स्वास्थ्य हेतु दिनचर्या को अनुशासित रखें।",
-      en: "Your physical well-being will remain exceptionally excellent and invigorating, keeping you fully energetic. Must utilize your positive energy in creative works and social welfare. Keep your daily routine disciplined for excellent health."
-    },
-    remedy: {
-      hi: "देवगुरु बृहस्पति के बीज मंत्र का जप करें और किसी विद्यार्थी को पठन-पाठन सामग्री भेंट करें।",
-      en: "Chant the Beej Mantra of Devguru Jupiter and gift reading/study materials to a student."
+      hi: "देवगुरु बृहस्पति के बीज मंत्र का जप करें और किसी निर्धन को पीली वस्तुओं का दान करें।",
+      en: "Chant the Beej Mantra of Devguru Jupiter and donate yellow items to a poor person."
     },
     luckyColor: { hi: "हल्का पीला (Pale Yellow)", en: "Pale Yellow" },
     luckyNumber: "7",
-    luckyTime: { hi: "प्रातः 10:30 से 12:00", en: "10:30 AM to 12:00 PM" },
-    luckyDate: "December 6, 2026",
-    tagline: { hi: "श्रेष्ठ महत्वाकांक्षाएं और शुभ कर्म जीवन को ऊंचाइयों तक ले जाते हैं।", en: "Superior ambitions and auspicious deeds take life to the heights." }
+    luckyTime: { hi: "शाम 04:30 से 06:00", en: "04:30 PM to 06:00 PM" },
+    luckyDate: "December 7, 2026",
+    tagline: { hi: "आंतरिक शांति और आत्ममंथन ही जीवन का सबसे अमूल्य कोष है।", en: "Inner peace and introspection are the most invaluable treasury of life." }
   }
 };
