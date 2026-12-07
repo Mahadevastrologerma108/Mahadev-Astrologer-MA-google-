@@ -639,6 +639,132 @@ window.submitFeedback = async function() {
     }
 };
 
+// A2. Login User ke apne Pending Feedback dikhana
+window.loadMyPendingFeedbacks = async function() {
+    const container = document.getElementById('my-pending-feedbacks');
+    if (!container) return;
+
+    const user = auth.currentUser;
+
+    if (!user || user.isAnonymous) {
+        container.innerHTML = "";
+        return;
+    }
+
+    try {
+        const q = query(
+            collection(db, "feedbacks"),
+            where("userId", "==", user.uid)
+        );
+
+        const snap = await getDocs(q);
+        const pendingDocs = snap.docs.filter(
+            d => d.data().status === "pending"
+        );
+
+        if (!pendingDocs.length) {
+            container.innerHTML = "";
+            return;
+        }
+
+        let html = `
+            <h3 style="color:var(--gold);">Your Pending Feedback</h3>
+        `;
+
+        pendingDocs.forEach(d => {
+            const data = d.data();
+            const safeText = String(data.text || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+
+            html += `
+                <div style="border:1px solid var(--gold);
+                    border-radius:10px; padding:15px; margin:12px 0;
+                    background:#111;">
+                    <div style="color:#f5c542;">Pending Approval</div>
+                    <p style="color:#fff;">${safeText}</p>
+                    <button onclick="window.editMyFeedback('${d.id}')"
+                        style="background:var(--gold); color:#000;
+                        border:0; padding:8px 16px; border-radius:5px;
+                        cursor:pointer;">
+                        ✏️ Edit Feedback
+                    </button>
+                </div>
+            `;
+        });
+
+        container.innerHTML = html;
+
+    } catch (error) {
+        console.error("My Feedback Load Error:", error);
+        container.innerHTML =
+            "<p style='color:#aaa;'>Your feedback could not be loaded.</p>";
+    }
+};
+
+
+// A3. Sirf apna Pending Feedback Edit karna
+window.editMyFeedback = async function(feedbackId) {
+    const user = auth.currentUser;
+
+    if (!user || user.isAnonymous) {
+        alert("🔱 Feedback edit karne ke liye pehle Login karein.");
+        return;
+    }
+
+    const feedbackRef = doc(db, "feedbacks", feedbackId);
+
+    try {
+        const snap = await getDocs(query(
+            collection(db, "feedbacks"),
+            where("userId", "==", user.uid)
+        ));
+
+        const ownDoc = snap.docs.find(d => d.id === feedbackId);
+
+        if (!ownDoc) {
+            alert("Yeh feedback aapke account ka nahi hai.");
+            return;
+        }
+
+        const data = ownDoc.data();
+
+        if (data.status !== "pending") {
+            alert("Approved feedback ab edit nahi kiya ja sakta.");
+            return;
+        }
+
+        const newText = prompt(
+            "Apna feedback edit karein:",
+            data.text || ""
+        );
+
+        if (newText === null) return;
+
+        const cleanedText = newText.trim();
+
+        if (!cleanedText || cleanedText.length > 2000) {
+            alert("Feedback 1 se 2000 characters ke beech hona chahiye.");
+            return;
+        }
+
+        await updateDoc(feedbackRef, {
+            text: cleanedText,
+            editedAt: serverTimestamp()
+        });
+
+        alert("🔱 Aapka feedback update ho gaya hai.");
+        await window.loadMyPendingFeedbacks();
+
+    } catch (error) {
+        console.error("Feedback Edit Error:", error);
+        alert("Feedback update nahi hua. Kripya dobara try karein.");
+    }
+};
+
 // B. Feedback Load aur Admin Reply Dikhane ka Engine
 window.loadTestimonials = async function() {
     const testimonialContainer = document.getElementById('display-feedbacks');
@@ -870,10 +996,15 @@ if (notificationMobile) {
 
 function startAuthObserver() {
     onAuthStateChanged(auth, (user) => {
-        console.log("🔱 Auth Test:", user ? user.uid : "NOT LOGGED IN"); updateAuthUI(user);
+        console.log("🔱 Auth Test:", user ? user.uid : "NOT LOGGED IN");
+
+        updateAuthUI(user);
+
+        if (window.loadMyPendingFeedbacks) {
+            window.loadMyPendingFeedbacks();
+        }
     });
 }
-
 document.addEventListener('DOMContentLoaded', startAuthObserver);
 
 /* 🔐 MAHADEV BOT BRIDGE (v2.1) */
