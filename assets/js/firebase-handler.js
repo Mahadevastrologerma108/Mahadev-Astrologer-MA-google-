@@ -1040,6 +1040,9 @@ window.testAdminWorkerAuth = async function () {
 
     try {
         const idToken = await user.getIdToken();
+       console.log("Current User UID:", user.uid);
+console.log("Token length:", idToken.length);
+console.log("Token parts:", idToken.split(".").length);
 
         const response = await fetch(
             "https://ma-admin-security.mannumani108.workers.dev/auth/check",
