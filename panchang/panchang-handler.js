@@ -1,14 +1,16 @@
-// 🔱 PANCHANG HANDLER - LIFETIME MASTER VERSION (UPDATED WITH STATIC TRANSLATOR)
-let currentYear = 2026;
+// 🔱 PANCHANG HANDLER - LIFETIME MASTER VERSION (MULTI-YEAR READY)
+let currentYear = new Date().getFullYear();
 let currentMonth = new Date().getMonth();
 let selectedDay = new Date().getDate();
 let currentChaugMode = 'day'; 
 
 const getLang = () => localStorage.getItem('selectedLang') || 'hi';
 
+// 🔱 Helper: Current year ke hisaab se sahi events object uthayega (2026, 2027, etc.)
+const getYearlyEvents = (year) => window[`YEARLY_EVENTS_${year}`] || {};
+
 // 🔱 NEW: Static Text Translator Engine (For H1, H2, H3, H4, P tags)
 const updateStaticText = (lang) => {
-    // Check both pageTranslations and translations just to be safe
     const translations = window.pageTranslations?.[lang] || window.translations?.[lang];
     if (!translations) return;
 
@@ -16,7 +18,7 @@ const updateStaticText = (lang) => {
     elements.forEach(el => {
         const key = el.getAttribute('data-key');
         if (translations[key]) {
-            el.innerHTML = translations[key]; // innerHTML allows <strong> tags
+            el.innerHTML = translations[key];
         }
     });
 };
@@ -26,7 +28,6 @@ const initPanchang = async () => {
     const lang = getLang();
     const mStr = String(currentMonth + 1).padStart(2, '0');
     
-    // ➔ NEW: Pehle static HTML (headings/paragraphs) ko translate karega
     updateStaticText(lang); 
     
     await loadMonthlyFile(currentYear, currentMonth);
@@ -36,7 +37,7 @@ const initPanchang = async () => {
     renderEvents(mStr, lang); 
 };
 
-// 2. Day/Night Switcher (Logic Fix)
+// 2. Day/Night Switcher
 window.switchChaug = (mode) => {
     currentChaugMode = mode;
     const btnDay = document.getElementById('btn-day');
@@ -71,19 +72,16 @@ const updatePanchangData = (lang) => {
     const data = window.PANCHANG_DATABASE?.[currentYear]?.[mStr]?.[dStr]?.[lang];
 
     if (data) {
-        // Tithi, Nakshatra, etc.
         const fields = {
             'pan-tithi': data.tithi, 'pan-nak': data.nak, 'pan-yoga': data.yoga,
             'pan-karan': data.karan, 'pan-paksha': data.paksha,
-            'pan-muh': data.abhijit, 'pan-rahu': data.rahu, 'pan-sun': data.sun,'pan-mas': data.mas
+            'pan-muh': data.abhijit, 'pan-rahu': data.rahu, 'pan-sun': data.sun, 'pan-mas': data.mas
         };
         Object.entries(fields).forEach(([id, val]) => {
             const el = document.getElementById(id);
             if (el) el.innerText = val || "--";
         });
         
-        // 🔱 SMART CHAUGHADIA SELECTOR
-        // Pehle chaug_day/night check karega, agar nahi mila toh 'chaug' use karega
         let selectedChaug;
         if (currentChaugMode === 'day') {
             selectedChaug = data.chaug_day || data.chaug;
@@ -103,7 +101,6 @@ const renderChaugTable = (chaugData, lang) => {
     const trans = window.translations?.[lang] || window.pageTranslations?.[lang];
 
     tbody.innerHTML = Object.entries(chaugData).map(([time, name]) => {
-        // Time format check (t0652 -> 06:52)
         let cleanTime = time.replace('t', '');
         if (cleanTime.length === 4 && !cleanTime.includes(':')) {
             cleanTime = cleanTime.replace(/^(\d{2})(\d{2})$/, '$1:$2');
@@ -127,13 +124,13 @@ const renderChaugTable = (chaugData, lang) => {
     }).join('');
 };
 
-// 6. Events List (Screenshot 3 - Card Style)
+// 6. Events List (Card Style - Dynamic Year)
 const renderEvents = (mStr, lang) => {
     const list = document.getElementById('events-list');
     if (!list) return;
     list.innerHTML = '';
 
-    const events = window.YEARLY_EVENTS_2026 || {};
+    const events = getYearlyEvents(currentYear);
     const trans = window.translations?.[lang] || window.pageTranslations?.[lang] || {};
 
     const monthlyEvents = Object.entries(events).filter(([date]) => {
@@ -145,7 +142,6 @@ const renderEvents = (mStr, lang) => {
         return;
     }
 
-    // Grid Layout for Cards
     list.style.display = "grid";
     list.style.gridTemplateColumns = "repeat(auto-fill, minmax(130px, 1fr))";
     list.style.gap = "15px";
@@ -156,7 +152,6 @@ const renderEvents = (mStr, lang) => {
         div.className = 'service-card';
         div.style = "text-align: center; padding: 15px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(245, 197, 66, 0.2);";
         
-        // Added fallback logic so it doesn't crash if 'months' array is missing
         const monthName = trans.months ? trans.months[currentMonth] : '--';
 
         div.innerHTML = `
@@ -168,12 +163,13 @@ const renderEvents = (mStr, lang) => {
     });
 };
 
-// 7. Calendar Rendering
+// 7. Calendar Rendering (Dynamic Year)
 const renderCalendar = (lang) => {
     const grid = document.getElementById('calendarDays');
     if (!grid) return;
     grid.innerHTML = '';
 
+    const events = getYearlyEvents(currentYear);
     const firstDay = new Date(currentYear, currentMonth, 1).getDay();
     const totalDays = new Date(currentYear, currentMonth + 1, 0).getDate();
 
@@ -183,7 +179,7 @@ const renderCalendar = (lang) => {
         const dStr = String(d).padStart(2, '0');
         const mStr = String(currentMonth + 1).padStart(2, '0');
         const fullDate = `${currentYear}-${mStr}-${dStr}`;
-        const hasEv = window.YEARLY_EVENTS_2026?.[fullDate];
+        const hasEv = events[fullDate];
 
         const dayEl = document.createElement('div');
         dayEl.className = `calendar-day ${selectedDay === d ? 'active' : ''} ${hasEv ? 'has-event' : ''}`;
@@ -206,27 +202,28 @@ window.changeMonth = (dir) => {
     currentMonth += dir;
     if(currentMonth < 0) { currentMonth = 11; currentYear--; }
     if(currentMonth > 11) { currentMonth = 0; currentYear++; }
+
+    const maxDays = new Date(currentYear, currentMonth + 1, 0).getDate();
+    if (selectedDay > maxDays) selectedDay = maxDays;
+
     initPanchang();
 };
 
 window.addEventListener('load', () => {
     setTimeout(initPanchang, 200);
 });
-// 8. 🔱 DYNAMIC DATA TRIGGER ONLY (HTML translation is handled globally by V-MAX)
+
+// 8. 🔱 DYNAMIC DATA TRIGGER ONLY
 document.addEventListener('click', (e) => {
-    // Check if the clicked element is the language toggle button
     if (e.target.closest('#langToggle') || e.target.closest('.lang-switch')) {
         setTimeout(() => {
             const newLang = getLang();
             const mStr = String(currentMonth + 1).padStart(2, '0');
             
-            // ❌ updateStaticText(newLang) यहाँ से हटा दिया गया है
-            
-            // ✅ सिर्फ तुम्हारी JS वाली डायनामिक चीज़ों को नई भाषा में रीलोड करो
             if (typeof updatePanchangData === 'function') updatePanchangData(newLang);
             if (typeof renderCalendar === 'function') renderCalendar(newLang);
             if (typeof renderEvents === 'function') renderEvents(mStr, newLang);
             
-        }, 100); // 100ms delay ensures localStorage is updated first
+        }, 100);
     }
 });
