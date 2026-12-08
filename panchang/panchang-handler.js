@@ -75,7 +75,7 @@ const updatePanchangData = (lang) => {
         const fields = {
             'pan-tithi': data.tithi, 'pan-nak': data.nak, 'pan-yoga': data.yoga,
             'pan-karan': data.karan, 'pan-paksha': data.paksha,
-            'pan-muh': data.abhijit, 'pan-rahu': data.rahu, 'pan-sun': data.sun
+            'pan-muh': data.abhijit, 'pan-rahu': data.rahu, 'pan-sun': data.sun,'pan-mas': data.mas
         };
         Object.entries(fields).forEach(([id, val]) => {
             const el = document.getElementById(id);
