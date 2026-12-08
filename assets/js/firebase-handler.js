@@ -613,6 +613,29 @@ window.submitFeedback = async function() {
     try {
         const feedbackRef = await addDoc(collection(db, "feedbacks"), {
            const feedbackToken = feedbackRef.id;
+       const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwTOuycStpQYzyHz0bLuuIMLbkbQshYegYfPOhpCNVCwE5pBc3_SIPpeCheErBx_u9y/exec";
+
+const telegramMessage =
+`🔱 NEW FEEDBACK RECEIVED
+
+Feedback ID: ${feedbackToken}
+Name: ${(user && user.displayName) || "Mahadev Bhakt"}
+Rating: ${rating}/5
+Feedback: ${text}
+Status: PENDING`;
+
+fetch(WEB_APP_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: {
+        "Content-Type": "text/plain"
+    },
+    body: JSON.stringify({
+        message: telegramMessage
+    })
+}).catch(error => {
+    console.error("Telegram Notification Error:", error);
+});
 console.log("Feedback Token:", feedbackToken);
             text,
             rating: parseInt(rating),
