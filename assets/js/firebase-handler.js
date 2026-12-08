@@ -611,7 +611,9 @@ window.submitFeedback = async function() {
     }
 
     try {
-        await addDoc(collection(db, "feedbacks"), {
+        const feedbackRef = await addDoc(collection(db, "feedbacks"), {
+           const feedbackToken = feedbackRef.id;
+console.log("Feedback Token:", feedbackToken);
             text,
             rating: parseInt(rating),
             timestamp: serverTimestamp(),
