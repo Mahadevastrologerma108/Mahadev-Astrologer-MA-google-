@@ -13,7 +13,6 @@
         console.log("🔱 Mahadev Auto-Loader: script.js linked successfully.");
     }
 })();
-
 /* ==========================================
    2. CORE FIREBASE IMPORT & SECURITY KEYS
    ========================================== */
@@ -55,7 +54,6 @@ async function getSecureKeys() {
 }
 
 console.log("🔱 Mahadev Handler: Fully Modular & Active.");
-
 /* ==========================================
    3. NOTIFICATION TOKEN SYNC
    ========================================== */
@@ -91,7 +89,6 @@ window.saveTokenToDatabase = async (token) => {
         return false;
     }
 };
-
 /* ==========================================
    4. CENTRAL FCM SUBSCRIPTION ENGINE
    Runs on every page that loads this handler.
@@ -124,7 +121,6 @@ function getMahadevServiceWorkerRegistration() {
 
     return mahadevServiceWorkerPromise;
 }
-
 // Register the same root-scope worker on every page using this common handler.
 getMahadevServiceWorkerRegistration().catch((error) => {
     console.error('🔱 Service Worker Registration Error:', error);
@@ -241,7 +237,6 @@ window.handleNotificationSubscribe = async function () {
         window.updateNotificationButtonUI();
     }
 };
-
 /* ==========================================
    5. APPOINTMENT SYSTEM (VALIDATED + TELEGRAM ALERT)
    ========================================== */
@@ -589,7 +584,6 @@ if (appointmentForm) {
         }
     });
 }
-
 /* ==========================================
    5. FEEDBACK, RATING & ADMIN REPLY SYSTEM
    ========================================== */
@@ -609,13 +603,27 @@ window.submitFeedback = async function() {
         alert("🔱 Kripya apna anubhav (feedback) box mein likhein.");
         return;
     }
+try {
+    // 1. Feedback ko Firestore mein save karein
+    const feedbackRef = await addDoc(collection(db, "feedbacks"), {
+        text,
+        rating: parseInt(rating),
+        timestamp: serverTimestamp(),
+        status: "pending",
+        userName: (user && user.email === "mannumani108@gmail.com")
+            ? "MAHADEV ASTROLOGER MA"
+            : (user ? user.displayName : "Mahadev Bhakt"),
+        userPhoto: user ? user.photoURL : "assets/images/default-avatar.png",
+        userId: user ? user.uid : "guest"
+    });
 
-    try {
-        const feedbackRef = await addDoc(collection(db, "feedbacks"), {
-           const feedbackToken = feedbackRef.id;
-       const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwTOuycStpQYzyHz0bLuuIMLbkbQshYegYfPOhpCNVCwE5pBc3_SIPpeCheErBx_u9y/exec";
+    // 2. Firestore Document ID hi Feedback Token hai
+    const feedbackToken = feedbackRef.id;
 
-const telegramMessage =
+    // 3. Telegram Notification
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwTOuycStpQYzyHz0bLuuIMLbkbQshYegYfPOhpCNVCwE5pBc3_SIPpeCheErBx_u9y/exec";
+
+    const telegramMessage =
 `🔱 NEW FEEDBACK RECEIVED
 
 Feedback ID: ${feedbackToken}
@@ -624,45 +632,35 @@ Rating: ${rating}/5
 Feedback: ${text}
 Status: PENDING`;
 
-fetch(WEB_APP_URL, {
-    method: "POST",
-    mode: "no-cors",
-    headers: {
-        "Content-Type": "text/plain"
-    },
-    body: JSON.stringify({
-        message: telegramMessage
-    })
-}).catch(error => {
-    console.error("Telegram Notification Error:", error);
-});
-console.log("Feedback Token:", feedbackToken);
-            text,
-            rating: parseInt(rating),
-            timestamp: serverTimestamp(),
-            status: "pending",
-            userName: (user && user.email === "mannumani108@gmail.com")
-                ? "MAHADEV ASTROLOGER MA"
-                : (user ? user.displayName : "Mahadev Bhakt"),
-            userPhoto: user ? user.photoURL : "assets/images/default-avatar.png",
-            userId: user ? user.uid : "guest"
-        });
+    fetch(WEB_APP_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: {
+            "Content-Type": "text/plain"
+        },
+        body: JSON.stringify({
+            message: telegramMessage
+        })
+    }).catch(error => {
+        console.error("Telegram Notification Error:", error);
+    });
 
-        alert("🔱 Dhanyawad! Aapka feedback safaltapurvak bhej diya gaya hai. Approve hone ke baad yeh site par dikhega.");
+    console.log("Feedback Token:", feedbackToken);
 
-        document.getElementById('user-feedback').value = "";
-        window.selectedRating = 0;
+    alert("🔱 Dhanyawad! Aapka feedback safaltapurvak bheja gaya hai. Approve hone ke baad yeh site par dikhega.");
 
-        document.querySelectorAll('.star').forEach(s => {
-            s.style.color = '#888';
-            s.innerText = '☆';
-        });
+    document.getElementById('user-feedback').value = "";
+    window.selectedRating = 0;
 
-    } catch (e) {
-        console.error("🔱 Feedback Error:", e);
-        alert("Network error aaya hai.");
-    }
-};
+    document.querySelectorAll('.star').forEach(s => {
+        s.style.color = '#888';
+        s.innerText = '☆';
+    });
+
+} catch (e) {
+    console.error("🔱 Feedback Error:", e);
+    alert("Network error aaya hai.");
+}
 
 // A2. Login User ke apne Pending Feedback dikhana
 window.loadMyPendingFeedbacks = async function() {
@@ -886,7 +884,6 @@ document.addEventListener('DOMContentLoaded', () => {
         loadTestimonials();
     }
 });
-
 /* ==========================================
    6. AUTHENTICATION UI & ENGINE (WITH GLOBAL ADMIN BROADCAST)
    ========================================== */
