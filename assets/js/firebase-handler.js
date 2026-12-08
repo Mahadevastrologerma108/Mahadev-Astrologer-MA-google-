@@ -1029,6 +1029,40 @@ function startAuthObserver() {
 }
 document.addEventListener('DOMContentLoaded', startAuthObserver);
 
+// TEMPORARY: Cloudflare Worker Authentication Test
+window.testAdminWorkerAuth = async function () {
+    const user = auth.currentUser;
+
+    if (!user) {
+        console.error("Firebase user is not logged in.");
+        return;
+    }
+
+    try {
+        const idToken = await user.getIdToken();
+
+        const response = await fetch(
+            "https://ma-admin-security.mannumani108.workers.dev/auth/check",
+            {
+                method: "POST",
+                headers: {
+                    "Authorization": `Bearer ${idToken}`,
+                    "Content-Type": "application/json"
+                },
+                body: "{}"
+            }
+        );
+
+        const result = await response.json();
+
+        console.log("Worker Status:", response.status);
+        console.log("Worker Result:", result);
+
+    } catch (error) {
+        console.error("Worker Test Error:", error);
+    }
+};
+
 /* 🔐 MAHADEV BOT BRIDGE (v2.1) */
 window.getDivineKey = async function() {
     console.log("🔱 DivineKey Engine: Fetching secure token...");
