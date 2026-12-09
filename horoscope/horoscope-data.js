@@ -1,114 +1,147 @@
 window.dailyHoroscope = {
-  lastUpdated: "2026-12-08T06:00:00Z",
+  lastUpdated: "2026-12-09T06:00:00Z",
   source: "MAHADEV ASTROLOGER MA - Divine Wisdom Lab",
   methodology: "Vedic Astrology Planetary Transits & Daily Lunar Sign Shift Analysis",
 
   aries: {
     meta: {
-      planetaryPosition: "चंद्रमा का द्वादश व्यय और मोक्ष भाव (मीन राशि) में आध्यात्मिक गोचर",
-      predictionPower: "92%",
+      planetaryPosition: "चंद्रमा का आपकी अपनी राशि (लग्न - मेष राशि) में ओजस्वी और प्रभावशाली गोचर",
+      predictionPower: "98%",
       expertNote: { 
-        hi: "मीन राशि में चंद्रमा का द्वादश भाव में संचरण आपको आध्यात्मिक चिंतन और आंतरिक शांति की ओर अग्रसर करेगा। आज अनावश्यक आर्थिक व्यय पर पूर्ण संयम रखना आपके भविष्य हेतु अत्यंत हितकारी सिद्ध होगा। एकांत में किया गया आत्ममंथन आपको नवीन और स्पष्ट दिशा प्रदान करेगा।", 
-        en: "The transit of the Moon in Pisces in the twelfth house will guide you towards spiritual contemplation and inner peace. Maintaining complete restraint over unnecessary financial expenses today will prove highly beneficial for your future. Introspection done in solitude will provide you with a fresh and clear direction." 
+        hi: "आपकी अपनी राशि में चंद्रमा का प्रवेश आपके व्यक्तित्व को अत्यंत तेजस्वी, ऊर्जावान और आकर्षक बनाएगा। आज आपके आत्मविश्वास और निर्णय क्षमता में अभूतपूर्व वृद्धि होगी, जिससे जटिल कार्य भी सरलता से पूर्ण होंगे। नवीन लक्ष्यों को निर्धारित करने और उन्हें प्रारंभ करने हेतु यह दिवस सर्वोत्तम है।", 
+        en: "The entry of the Moon into your own sign will make your personality extremely radiant, energetic, and attractive. Today there will be an unprecedented rise in your self-confidence and decision-making ability, allowing even complex tasks to be completed effortlessly. This day is ideal for setting and initiating new goals." 
       }
     },
-    ratings: { health: 3, wealth: 3, love: 4, career: 4 },
+    ratings: { health: 5, wealth: 4, love: 5, career: 5 },
     career: {
-      hi: "विदेशी संस्थाओं, दूरस्थ क्षेत्रों अथवा आयात-निर्यात से जुड़े कार्यों में आपको विशेष आर्थिक लाभ प्राप्त होने के प्रबल योग हैं। कार्यस्थल पर किसी भी नवीन अनुबंध पर हस्ताक्षर करने से पूर्व सभी विवरणों का सूक्ष्म अध्ययन अवश्य करें। वरिष्ठ जनों का मार्गदर्शन आपके लिए अत्यंत उपयोगी सिद्ध होगा।",
-      en: "There are strong yogas for you to achieve special financial gains in works related to foreign institutions, distant regions, or import-export. Before signing any new contract at the workplace, carefully study all the details. The guidance of seniors will prove extremely useful for you."
+      hi: "कार्यस्थल पर आपकी कुशल नेतृत्व क्षमता और स्पष्ट दृष्टिकोण की उच्चाधिकारियों द्वारा भूरि-भूरि प्रशंसा होगी। यदि आप किसी नवीन व्यवसाय अथवा परियोजना की आधारशिला रखना चाहते हैं, तो आज का दिन अत्यंत मंगलकारी है। समाज और कार्यक्षेत्र में आपकी प्रतिष्ठा का निरंतर विस्तार होगा।",
+      en: "Your efficient leadership capability and clear vision will be highly praised by senior officials at the workplace. If you wish to lay the foundation for a new business or project, today is extremely auspicious. Your prestige will continuously expand in society and your professional sphere."
     },
     love: {
-      hi: "दांपत्य जीवन में मधुरता बनाए रखने हेतु जीवनसाथी के विचारों का पूर्ण सम्मान करना आवश्यक है। किसी भी पारिवारिक विषय पर वाद-विवाद से बचें और केवल शांतिपूर्ण संवाद का मार्ग अपनाएं। संध्या के समय प्रियजनों के साथ बिताया गया समय मन को असीम संतोष देगा।",
-      en: "To maintain sweetness in married life, it is essential to fully respect the views of your spouse. Avoid arguments on any family matter and adopt only the path of peaceful dialogue. Time spent with loved ones in the evening will bring boundless satisfaction to the mind."
+      hi: "आपका सकारात्मक और सौम्य व्यवहार दांपत्य जीवन में अपार स्नेह और भावनात्मक प्रगाढ़ता का संचार करेगा। अविवाहित जातकों को आज किसी सुयोग्य जीवनसाथी का उत्तम प्रस्ताव प्राप्त होने के प्रबल योग हैं। परिजनों का पूर्ण समर्थन और स्नेह आपके मन को असीम शांति प्रदान करेगा।",
+      en: "Your positive and gentle behavior will infuse immense affection and emotional depth into married life. Unmarried natives have strong yogas of receiving an excellent proposal from a suitable life partner today. The full support and affection of family members will give boundless peace to your mind."
     },
     health: {
-      hi: "नींद पूर्ण न होने के कारण नेत्रों में थकान अथवा हल्के मानसिक तनाव का अनुभव हो सकता है। अपनी दिनचर्या में प्राणायाम, ध्यान और पर्याप्त विश्राम को प्रमुख स्थान दें। सात्विक एवं सुपाच्य भोजन ग्रहण करना आपके शारीरिक आरोग्य हेतु सर्वोत्तम रहेगा।",
-      en: "Due to incomplete sleep, you may experience eye fatigue or mild mental stress. Give a prominent place to pranayama, meditation, and adequate rest in your daily routine. Consuming sattvic and easily digestible food will be best for your physical well-being."
+      hi: "आप शारीरिक रूप से पूर्णतः स्वस्थ, स्फूर्तिवान और मानसिक रूप से अत्यंत प्रफुल्लित अनुभव करेंगे। अपनी इस सकारात्मक ऊर्जा को स्थिर रखने हेतु प्रातःकाल सूर्य नमस्कार और ध्यान को दिनचर्या में सम्मिलित करें। संतुलित एवं सात्विक आहार आपके उत्तम आरोग्य को बनाए रखेगा।",
+      en: "You will feel physically completely healthy, agile, and mentally very cheerful. To stabilize this positive energy, include morning Surya Namaskar and meditation in your daily routine. A balanced and sattvic diet will maintain your excellent well-being."
     },
     remedy: {
-      hi: "भगवान श्री हनुमान जी के समक्ष चमेली के तेल का दीपक प्रज्वलित करें और हनुमान चालीसा का पाठ करें।",
-      en: "Light a jasmine oil lamp before Lord Shri Hanuman and recite the Hanuman Chalisa."
+      hi: "भगवान श्री हनुमान जी की आराधना करें और उन्हें लाल पुष्प तथा गुड़-चने का भोग अर्पित करें।",
+      en: "Worship Lord Shri Hanuman and offer red flowers along with jaggery and roasted gram to Him."
     },
     luckyColor: { hi: "रक्त वर्ण (Blood Red)", en: "Blood Red" },
     luckyNumber: "9",
-    luckyTime: { hi: "दोपहर 02:30 से 04:00", en: "02:30 PM to 04:00 PM" },
-    luckyDate: "December 8, 2026",
-    tagline: { hi: "आंतरिक शांति और संयमित आचरण ही जीवन की वास्तविक समृद्धि हैं।", en: "Inner peace and restrained conduct are the true prosperity of life." }
+    luckyTime: { hi: "प्रातः 08:00 से 09:30", en: "08:00 AM to 09:30 AM" },
+    luckyDate: "December 9, 2026",
+    tagline: { hi: "अडिग आत्मविश्वास और तेजस्वी आचरण ही सर्वोच्च सफलता के आधार हैं।", en: "Unwavering self-confidence and radiant conduct are the foundations of supreme success." }
   },
 
   taurus: {
     meta: {
-      planetaryPosition: "चंद्रमा का एकादश लाभ भाव में अत्यंत मंगलकारी संचरण",
-      predictionPower: "98%",
+      planetaryPosition: "चंद्रमा का द्वादश व्यय और मोक्ष भाव में आध्यात्मिक गोचर",
+      predictionPower: "91%",
       expertNote: { 
-        hi: "एकादश लाभ भाव में चंद्रमा का शुभ गोचर आपकी आर्थिक समृद्धि और आय के नवीन स्रोतों का द्वार खोलेगा। दीर्घकाल से लंबित आपकी मनोकामनाएं आज ईश्वरीय कृपा से पूर्ण होने की प्रबल संभावना है। सामाजिक और व्यावसायिक जगत में आपकी प्रतिष्ठा का विस्तार होगा।", 
-        en: "The auspicious transit of the Moon in the eleventh house of gains will open doors to financial prosperity and new sources of income. Your long-pending wishes have a strong possibility of being fulfilled today by divine grace. Your prestige will expand in both social and professional spheres." 
+        hi: "द्वादश भाव में चंद्रमा का संचरण आपको आध्यात्मिक चिंतन, एकांतवास और आंतरिक शांति की ओर प्रेरित करेगा। आज अनावश्यक आर्थिक व्यय पर पूर्ण नियंत्रण रखना आपके भविष्य की सुदृढ़ता हेतु अत्यंत आवश्यक है। आत्ममंथन से आपको जीवन के कई गूढ़ प्रश्नों का स्पष्ट उत्तर प्राप्त होगा।", 
+        en: "The transit of the Moon in the twelfth house will inspire you towards spiritual contemplation, solitude, and inner peace. Maintaining complete control over unnecessary financial expenses today is essential for strengthening your future. Through introspection, you will find clear answers to many deep questions of life." 
       }
     },
-    ratings: { health: 5, wealth: 5, love: 5, career: 5 },
+    ratings: { health: 3, wealth: 3, love: 4, career: 4 },
     career: {
-      hi: "कार्यक्षेत्र में वरिष्ठ अधिकारियों और सहयोगियों का पूर्ण समर्थन मिलने से सभी महत्वपूर्ण लक्ष्य समय पर पूर्ण होंगे। पूर्व में किए गए वित्तीय निवेशों से आज आपको अभूतपूर्व लाभ प्राप्त होने के योग हैं। व्यापार विस्तार की योजनाओं को मूर्त रूप देने हेतु यह दिवस सर्वोत्तम है।",
-      en: "With the full support of senior officials and colleagues at the workplace, all important goals will be completed on time. There are yogas for unprecedented profits today from past financial investments. This day is best for giving concrete shape to business expansion plans."
+      hi: "विदेशी संस्थाओं, दूरस्थ क्षेत्रों अथवा आयात-निर्यात से संबंधित कार्यों में आपको विशेष आर्थिक लाभ प्राप्त होने के संकेत हैं। कार्यस्थल पर किसी भी नवीन वित्तीय अनुबंध पर हस्ताक्षर करने से पूर्व सूक्ष्म परीक्षण अवश्य करें। वरिष्ठ जनों से प्राप्त परामर्श आपके लिए अत्यंत हितकारी सिद्ध होगा।",
+      en: "There are indications of special financial gains in works related to foreign institutions, distant regions, or import-export. Carefully scrutinize all details before signing any new financial contract at the workplace. Advice received from seniors will prove highly beneficial for you."
     },
     love: {
-      hi: "मित्रों और आत्मीय जनों के साथ किसी मांगलिक अथवा सामाजिक समारोह में सम्मिलित होने का सुअवसर प्राप्त होगा। दांपत्य जीवन में अपार स्नेह, विश्वास और भावनात्मक सामंजस्य बना रहेगा। बड़े भाई-बहनों का स्नेह और सहयोग आपके मन को प्रफुल्लित रखेगा।",
-      en: "You will get a wonderful opportunity to attend an auspicious or social gathering with friends and close ones. Immense affection, trust, and emotional harmony will prevail in married life. The love and cooperation of elder siblings will keep your mind cheerful."
+      hi: "दांपत्य जीवन में सौहार्द बनाए रखने के लिए जीवनसाथी की भावनाओं और विचारों का पूर्ण सम्मान करें। किसी भी पारिवारिक विषय पर व्यर्थ के तर्क-वितर्क से बचें और केवल शांत संवाद का मार्ग अपनाएं। संध्या के समय परिजनों के साथ बिताया गया समय मानसिक संतोष प्रदान करेगा।",
+      en: "To maintain harmony in married life, fully respect the feelings and opinions of your spouse. Avoid futile arguments on any family matter and adopt only the path of calm dialogue. Time spent with family members in the evening will provide mental contentment."
     },
     health: {
-      hi: "आज आप स्वयं को शारीरिक रूप से अत्यंत स्फूर्तिवान और मानसिक रूप से पूर्णतः ऊर्जावान अनुभव करेंगे। अपनी सकारात्मक ऊर्जा का उपयोग रचनात्मक कार्यों और नियमित योगाभ्यास में करें। संतुलित आहार और अनुशासित दिनचर्या आपके उत्तम आरोग्य को बनाए रखेगी।",
-      en: "Today you will experience yourself as physically very agile and mentally completely energetic. Channel your positive energy into creative endeavors and regular yoga practice. A balanced diet and disciplined routine will maintain your excellent health."
+      hi: "अपर्याप्त निद्रा के कारण नेत्रों में थकान अथवा हल्के मानसिक तनाव का अनुभव हो सकता है। अपनी दिनचर्या में प्राणायाम, ध्यान और पर्याप्त विश्राम को सर्वोच्च प्राथमिकता दें। सुपाच्य एवं सात्विक भोजन ग्रहण करना आपके शारीरिक आरोग्य हेतु सर्वोत्तम रहेगा।",
+      en: "Due to insufficient sleep, you may experience eye fatigue or mild mental stress. Give supreme priority to pranayama, meditation, and adequate rest in your daily routine. Consuming easily digestible and sattvic food will be best for your physical well-being."
     },
     remedy: {
-      hi: "माता लक्ष्मी की आराधना करें और उन्हें श्वेत पुष्प तथा मिश्री का भोग अर्पित करें।",
-      en: "Worship Goddess Lakshmi and offer white flowers along with rock sugar (Mishri) to Her."
+      hi: "माता लक्ष्मी की वंदना करें और किसी निर्धन व्यक्ति को श्वेत वस्त्र अथवा अन्न का दान करें।",
+      en: "Pray to Goddess Lakshmi and donate white clothes or food grains to a needy person."
     },
     luckyColor: { hi: "श्वेत (White)", en: "White" },
     luckyNumber: "6",
-    luckyTime: { hi: "प्रातः 10:00 से 11:30", en: "10:00 AM to 11:30 AM" },
-    luckyDate: "December 8, 2026",
-    tagline: { hi: "उच्च संकल्प और शुभ कर्म ही सफलता के सर्वोच्च शिखर तक ले जाते हैं।", en: "High resolve and righteous deeds lead to the highest pinnacle of success." }
+    luckyTime: { hi: "शाम 04:30 से 06:00", en: "04:30 PM to 06:00 PM" },
+    luckyDate: "December 9, 2026",
+    tagline: { hi: "आंतरिक शांति और संयमित व्यय ही जीवन की वास्तविक समृद्धि हैं।", en: "Inner peace and restrained spending are the true prosperity of life." }
   },
 
   gemini: {
     meta: {
-      planetaryPosition: "चंद्रमा का दशम कर्म और राज्य भाव में गौरवशाली प्रवेश",
-      predictionPower: "97%",
+      planetaryPosition: "चंद्रमा का एकादश लाभ भाव में अत्यंत मंगलकारी संचरण",
+      predictionPower: "98%",
       expertNote: { 
-        hi: "दशम कर्म भाव में चंद्रमा का ओजस्वी गोचर आपके कार्यक्षेत्र में अपार मान-सम्मान और नेतृत्व क्षमता को उजागर करेगा। आपकी कर्तव्यनिष्ठा और दूरदर्शी दृष्टिकोण की सर्वत्र सराहना होगी। आज का दिन करियर में नवीन ऊंचाइयों को स्पर्श करने का संकेत दे रहा है।", 
-        en: "The vigorous transit of the Moon in the tenth house of karma will highlight your immense honor and leadership capability at the workplace. Your devotion to duty and visionary approach will be praised everywhere. Today indicates touching new heights in your career." 
+        hi: "एकादश लाभ भाव में चंद्रमा का शुभ गोचर आपकी आर्थिक स्थिति को सुदृढ़ करेगा और आय के नवीन स्रोत उत्पन्न करेगा। दीर्घकाल से प्रतीक्षित आपकी मनोकामनाएं आज ईश्वरीय कृपा से पूर्ण होने के प्रबल योग हैं। सामाजिक और व्यावसायिक जगत में आपकी ख्याति का विस्तार होगा।", 
+        en: "The auspicious transit of the Moon in the eleventh house of gains will strengthen your financial position and generate new sources of income. There are strong yogas for your long-awaited wishes to be fulfilled today by divine grace. Your fame will expand in both social and professional circles." 
       }
     },
-    ratings: { health: 4, wealth: 5, love: 4, career: 5 },
+    ratings: { health: 5, wealth: 5, love: 5, career: 5 },
     career: {
-      hi: "नौकरीपेशा जातकों को पदोन्नति अथवा किसी अत्यंत उत्तरदायित्वपूर्ण पद की प्राप्ति होने के प्रबल संकेत हैं। व्यावसायिक क्षेत्र में आपकी प्रबंधन क्षमता से जटिल कार्य भी सरलता से संपन्न हो जाएंगे। शासन-प्रशासन से जुड़े कार्यों में विशेष सफलता प्राप्त होगी।",
-      en: "There are strong indications for employed natives to receive a promotion or a highly responsible position. In the business sphere, even complex tasks will be easily accomplished through your management skills. Special success will be achieved in matters related to administration."
+      hi: "कार्यक्षेत्र में वरिष्ठ अधिकारियों और सहयोगियों का पूर्ण समर्थन प्राप्त होने से सभी महत्वपूर्ण लक्ष्य समय पर पूर्ण होंगे। पूर्व में किए गए वित्तीय निवेशों से आज आपको अभूतपूर्व आर्थिक लाभ प्राप्त होगा। व्यापार विस्तार की नवीन योजनाओं को क्रियान्वित करने हेतु यह दिन सर्वोत्तम है।",
+      en: "With the full support of senior officials and colleagues at the workplace, all important goals will be accomplished on time. You will achieve unprecedented financial profits today from past investments. This day is ideal for implementing new business expansion plans."
     },
     love: {
-      hi: "पिता और परिवार के वयोवृद्ध सदस्यों का पूर्ण आशीर्वाद एवं अमूल्य मार्गदर्शन आपको प्राप्त होगा। कार्य की व्यस्तता के मध्य भी जीवनसाथी के साथ मधुर संवाद बनाए रखें। पारिवारिक वातावरण में सम्मान, शांति और सौहार्द का भाव निरंतर बना रहेगा।",
-      en: "You will receive the full blessings and invaluable guidance of your father and elderly family members. Even amidst a busy work schedule, maintain sweet communication with your spouse. A sense of respect, peace, and harmony will continuously prevail in the family atmosphere."
+      hi: "मित्रों और आत्मीय जनों के साथ किसी मांगलिक अथवा सामाजिक उत्सव में सम्मिलित होने का सुअवसर प्राप्त होगा। दांपत्य जीवन में अपार स्नेह, विश्वास और भावनात्मक सामंजस्य बना रहेगा। बड़े भाई-बहनों का स्नेह और मार्गदर्शन आपके मन को अत्यंत प्रफुल्लित रखेगा।",
+      en: "You will get a wonderful opportunity to participate in an auspicious or social celebration with friends and close ones. Immense affection, trust, and emotional harmony will prevail in married life. The love and guidance of elder siblings will keep your mind very cheerful."
     },
     health: {
-      hi: "कार्यभार की अधिकता के उपरांत भी आपका शारीरिक स्वास्थ्य पूर्णतः आपके अनुकूल रहेगा। मानसिक थकान से बचने हेतु संध्या के समय कुछ पल शांत वातावरण में व्यतीत करें। नियमित रूप से प्रातःकालीन भ्रमण करना आपकी कार्यक्षमता को और अधिक बढ़ाएगा।",
-      en: "Even despite a heavy workload, your physical health will remain completely favorable to you. To avoid mental fatigue, spend a few moments in a peaceful environment during the evening. Regular morning walks will further enhance your efficiency."
+      hi: "आज आप स्वयं को शारीरिक रूप से अत्यंत स्फूर्तिवान और मानसिक रूप से पूर्णतः ऊर्जावान अनुभव करेंगे। अपनी इस सकारात्मक ऊर्जा का सदुपयोग रचनात्मक कार्यों और नियमित योगाभ्यास में करें। संतुलित आहार और अनुशासित दिनचर्या आपके उत्तम आरोग्य को बनाए रखेगी।",
+      en: "Today you will feel physically very agile and mentally completely energetic. Utilize this positive energy in creative works and regular yoga practice. A balanced diet and disciplined daily routine will maintain your excellent health."
     },
     remedy: {
-      hi: "भगवान श्री गणेश को दूर्वा अर्पित करें और संकटनाशन गणेश स्तोत्र का पाठ करें।",
-      en: "Offer Durva grass to Lord Shri Ganesha and recite the Sankatnashan Ganesh Stotra."
+      hi: "भगवान श्री गणेश को दूर्वा अर्पित करें और ॐ गं गणपतये नमः मंत्र का 108 बार जप करें।",
+      en: "Offer Durva grass to Lord Shri Ganesha and chant the Om Gam Ganapataye Namah mantra 108 times."
     },
     luckyColor: { hi: "हरा (Green)", en: "Green" },
     luckyNumber: "5",
-    luckyTime: { hi: "दोपहर 12:00 से 01:30", en: "12:00 PM to 01:30 PM" },
-    luckyDate: "December 8, 2026",
-    tagline: { hi: "कर्म के प्रति अटूट निष्ठा ही स्थायी गौरव का निर्माण करती है।", en: "Unwavering devotion to work builds lasting glory." }
+    luckyTime: { hi: "प्रातः 10:00 से 11:30", en: "10:00 AM to 11:30 AM" },
+    luckyDate: "December 9, 2026",
+    tagline: { hi: "उच्च संकल्प और शुभ कर्म ही सफलता के सर्वोच्च शिखर तक ले जाते हैं।", en: "High resolve and righteous deeds lead to the highest pinnacle of success." }
   },
 
   cancer: {
     meta: {
+      planetaryPosition: "चंद्रमा का दशम कर्म और राज्य भाव में गौरवशाली प्रवेश",
+      predictionPower: "97%",
+      expertNote: { 
+        hi: "दशम कर्म भाव में चंद्रमा का ओजस्वी गोचर आपके कार्यक्षेत्र में अपार मान-सम्मान और प्रशासनिक क्षमता को उजागर करेगा। आपकी कर्तव्यनिष्ठा और दूरदर्शी कार्यशैली की सर्वत्र प्रशंसा होगी। आज का दिन करियर में नवीन और स्थायी ऊंचाइयों को स्पर्श करने का संकेत दे रहा है।", 
+        en: "The vigorous transit of the Moon in the tenth house of karma will highlight your immense honor and administrative capability at the workplace. Your devotion to duty and visionary working style will be praised everywhere. Today indicates touching new and lasting heights in your career." 
+      }
+    },
+    ratings: { health: 4, wealth: 5, love: 4, career: 5 },
+    career: {
+      hi: "नौकरीपेशा जातकों को पदोन्नति अथवा किसी अत्यंत उत्तरदायित्वपूर्ण पद की प्राप्ति होने के प्रबल संकेत हैं। व्यावसायिक क्षेत्र में आपकी प्रबंधन क्षमता से जटिल कार्य भी सरलता से संपन्न हो जाएंगे। शासन-प्रशासन से जुड़े कार्यों में आज विशेष सफलता प्राप्त होगी।",
+      en: "There are strong indications for employed natives to receive a promotion or a highly responsible position. In the business sphere, even complex tasks will be easily accomplished through your management skills. Special success will be achieved today in administrative matters."
+    },
+    love: {
+      hi: "पिता और परिवार के वयोवृद्ध सदस्यों का पूर्ण आशीर्वाद एवं अमूल्य मार्गदर्शन आपको प्राप्त होगा। कार्य की व्यस्तता के मध्य भी जीवनसाथी के साथ मधुर संवाद बनाए रखना अत्यंत आवश्यक है। पारिवारिक वातावरण में सम्मान, शांति और सौहार्द का भाव निरंतर बना रहेगा।",
+      en: "You will receive the full blessings and invaluable guidance of your father and elderly family members. Even amidst a busy work schedule, maintaining sweet communication with your spouse is essential. A sense of respect, peace, and harmony will continuously prevail in the family atmosphere."
+    },
+    health: {
+      hi: "कार्यभार की अधिकता के उपरांत भी आपका शारीरिक स्वास्थ्य पूर्णतः आपके अनुकूल बना रहेगा। मानसिक थकान से बचने हेतु संध्या के समय कुछ पल शांत वातावरण में व्यतीत करें। नियमित रूप से प्रातःकालीन भ्रमण करना आपकी कार्यक्षमता को और अधिक बढ़ाएगा।",
+      en: "Even despite a heavy workload, your physical health will remain completely favorable to you. To avoid mental fatigue, spend a few moments in a peaceful environment during the evening. Regular morning walks will further enhance your efficiency."
+    },
+    remedy: {
+      hi: "भगवान शिव का कच्चे दूध और गंगाजल से अभिषेक करें तथा श्वेत चंदन का तिलक लगाएं।",
+      en: "Perform Abhishek of Lord Shiva with raw milk and Gangajal, and apply a white sandalwood tilak."
+    },
+    luckyColor: { hi: "रजत (Silver)", en: "Silver" },
+    luckyNumber: "2",
+    luckyTime: { hi: "दोपहर 12:00 से 01:30", en: "12:00 PM to 01:30 PM" },
+    luckyDate: "December 9, 2026",
+    tagline: { hi: "कर्म के प्रति अटूट निष्ठा ही स्थायी गौरव का निर्माण करती है।", en: "Unwavering devotion to work builds lasting glory." }
+  },
+
+  leo: {
+    meta: {
       planetaryPosition: "चंद्रमा का नवम भाग्य और धर्म भाव में मंगलकारी गोचर",
       predictionPower: "96%",
       expertNote: { 
-        hi: "नवम भाग्य भाव में चंद्रमा का शुभ संचरण ईश्वरीय कृपा से आपके जीवन में सकारात्मक परिवर्तन लेकर आएगा। धर्म, आध्यात्म और उच्च ज्ञान की ओर आपका आकर्षण अत्यंत बढ़ेगा। आज भाग्य का पूर्ण साथ मिलने से आपके सभी अवरुद्ध कार्य गति पकड़ेंगे।", 
-        en: "The auspicious transit of the Moon in the ninth house of fortune will bring positive transformations in your life through divine grace. Your attraction towards righteousness, spirituality, and higher knowledge will increase immensely. With the full support of destiny today, all your stalled tasks will gain momentum." 
+        hi: "नवम भाग्य भाव में चंद्रमा का शुभ संचरण ईश्वरीय कृपा से आपके जीवन में सकारात्मक परिवर्तन लेकर आएगा। धर्म, आध्यात्म और उच्च ज्ञान की ओर आपका आकर्षण अत्यंत बढ़ेगा। आज भाग्य का पूर्ण साथ मिलने से आपके सभी अवरुद्ध कार्य तीव्र गति पकड़ेंगे।", 
+        en: "The auspicious transit of the Moon in the ninth house of fortune will bring positive transformations in your life through divine grace. Your attraction towards righteousness, spirituality, and higher knowledge will increase immensely. With the full support of destiny today, all your stalled tasks will gain rapid momentum." 
       }
     },
     ratings: { health: 5, wealth: 4, love: 5, career: 4 },
@@ -117,7 +150,7 @@ window.dailyHoroscope = {
       en: "Natives associated with higher education, research, teaching, or publishing will achieve remarkable success today. Long journeys undertaken from a business perspective will prove highly profitable for you. This time is extremely favorable for executing new plans."
     },
     love: {
-      hi: "परिवार के सदस्यों के साथ किसी पावन तीर्थ स्थल की यात्रा अथवा धार्मिक अनुष्ठान की योजना बन सकती है। गुरुजनों और पिता के साथ वैचारिक संबंध अत्यंत प्रगाढ़ एवं आत्मीय रहेंगे। दांपत्य जीवन में आध्यात्मिक शांति और पारस्परिक समर्पण की वृद्धि होगी।",
+      hi: "परिवार के सदस्यों के साथ किसी पावन तीर्थ स्थल की यात्रा अथवा धार्मिक अनुष्ठान की रूपरेखा बन सकती है। गुरुजनों और पिता के साथ वैचारिक संबंध अत्यंत प्रगाढ़ एवं आत्मीय रहेंगे। दांपत्य जीवन में आध्यात्मिक शांति और पारस्परिक समर्पण की वृद्धि होगी।",
       en: "A plan for a pilgrimage to a sacred site or a religious ritual with family members may be formed. Ideological relations with mentors and your father will remain extremely deep and affectionate. Spiritual peace and mutual dedication will increase in married life."
     },
     health: {
@@ -125,17 +158,17 @@ window.dailyHoroscope = {
       en: "Due to mental cheerfulness and positive thoughts, your physical well-being will remain exceptionally good. Practicing morning meditation and Surya Namaskar will awaken your inner consciousness. Give place only to pure and sattvic food in your daily routine."
     },
     remedy: {
-      hi: "भगवान शिव का गंगाजल से अभिषेक करें और ॐ नमः शिवाय मंत्र का 108 बार जप करें।",
-      en: "Perform Abhishek of Lord Shiva with Gangajal and chant the Om Namah Shivaya mantra 108 times."
+      hi: "भगवान सूर्य नारायण को तांबे के पात्र से अर्घ्य दें और आदित्य हृदय स्तोत्र का पाठ करें।",
+      en: "Offer Arghya to Lord Surya Narayan using a copper vessel and recite the Aditya Hridaya Stotra."
     },
-    luckyColor: { hi: "रजत (Silver)", en: "Silver" },
-    luckyNumber: "2",
+    luckyColor: { hi: "स्वर्णिम (Golden)", en: "Golden" },
+    luckyNumber: "1",
     luckyTime: { hi: "प्रातः 09:00 से 10:30", en: "09:00 AM to 10:30 AM" },
-    luckyDate: "December 8, 2026",
+    luckyDate: "December 9, 2026",
     tagline: { hi: "धर्म का अनुसरण ही उज्ज्वल भाग्य का सर्वोत्तम मार्ग है।", en: "Following the path of righteousness is the best way to a bright destiny." }
   },
 
-  leo: {
+  virgo: {
     meta: {
       planetaryPosition: "चंद्रमा का अष्टम आयु और शोध भाव में गोचर",
       predictionPower: "90%",
@@ -150,25 +183,25 @@ window.dailyHoroscope = {
       en: "Keep yourself away from unnecessary disputes at the workplace and focus solely on your responsibilities. Natives associated with science, astrology, medicine, or research may achieve an important milestone today. Postpone major financial investments for some time."
     },
     love: {
-      hi: "संबंधों की मधुरता बनाए रखने के लिए अपनी वाणी में अत्यंत विनम्रता और संयम रखें। जीवनसाथी के स्वास्थ्य और उनकी भावनाओं के प्रति विशेष संवेदनशीलता दिखाना आवश्यक है। शांत चित्त होकर किया गया संवाद किसी भी संशय को दूर कर देगा।",
-      en: "Maintain extreme humility and restraint in your speech to preserve the sweetness of relationships. It is necessary to show special sensitivity towards your spouse's health and feelings. Calmly conducted dialogue will clear any doubts."
+      hi: "संबंधों की मधुरता बनाए रखने के लिए अपनी वाणी में अत्यंत विनम्रता और संयम रखें। जीवनसाथी के स्वास्थ्य और उनकी भावनाओं के प्रति विशेष संवेदनशीलता दिखाना आवश्यक है। शांत चित्त होकर किया गया संवाद किसी भी संशय को सरलता से दूर कर देगा।",
+      en: "Maintain extreme humility and restraint in your speech to preserve the sweetness of relationships. It is necessary to show special sensitivity towards your spouse's health and feelings. Calmly conducted dialogue will easily clear any doubts."
     },
     health: {
-      hi: "पाचन तंत्र अथवा उदर से संबंधित किसी सामान्य विकार के प्रति आज विशेष सजगता बरतें। तले-भुने और गरिष्ठ भोजन का त्याग कर सुपाच्य तथा सात्विक आहार ग्रहण करें। नियमित प्राणायाम और पर्याप्त जल का सेवन आपको स्वस्थ रखेगा।",
-      en: "Exercise special vigilance today regarding any mild disorder related to the digestive system or stomach. Avoid fried and heavy meals, and consume easily digestible and sattvic food. Regular pranayama and adequate water intake will keep you healthy."
+      hi: "पाचन तंत्र अथवा उदर से संबंधित किसी सामान्य विकार के प्रति आज विशेष सजगता बरतें। तले-भुने और गरिष्ठ भोजन का त्याग कर सुपाच्य तथा सात्विक आहार ग्रहण करें। नियमित प्राणायाम और पर्याप्त जल का सेवन आपको पूर्णतः स्वस्थ रखेगा।",
+      en: "Exercise special vigilance today regarding any mild disorder related to the digestive system or stomach. Avoid fried and heavy meals, and consume easily digestible and sattvic food. Regular pranayama and adequate water intake will keep you completely healthy."
     },
     remedy: {
-      hi: "भगवान सूर्य नारायण को तांबे के पात्र से अर्घ्य दें और महामृत्युंजय मंत्र का जप करें।",
-      en: "Offer Arghya to Lord Surya Narayan using a copper vessel and chant the Mahamrityunjaya Mantra."
+      hi: "गौमाता को हरा चारा खिलाएं और भगवान श्री विष्णु को तुलसी दल अर्पित करें।",
+      en: "Feed green fodder to a mother cow and offer Tulsi leaves to Lord Shri Vishnu."
     },
-    luckyColor: { hi: "स्वर्णिम (Golden)", en: "Golden" },
-    luckyNumber: "1",
+    luckyColor: { hi: "हल्का हरा (Light Green)", en: "Light Green" },
+    luckyNumber: "5",
     luckyTime: { hi: "शाम 04:00 से 05:30", en: "04:00 PM to 05:30 PM" },
-    luckyDate: "December 8, 2026",
+    luckyDate: "December 9, 2026",
     tagline: { hi: "धैर्य और विवेक से प्रत्येक कठिन परिस्थिति पर विजय प्राप्त की जा सकती है।", en: "Every difficult situation can be conquered with patience and wisdom." }
   },
 
-  virgo: {
+  libra: {
     meta: {
       planetaryPosition: "चंद्रमा का सप्तम जाया और साझेदारी भाव में शुभ गोचर",
       predictionPower: "97%",
@@ -191,17 +224,17 @@ window.dailyHoroscope = {
       en: "Due to mental happiness and inner contentment, your physical health will remain exceptionally good throughout the day. Energy levels will stay high, enabling you to complete all your tasks enthusiastically. Spending some time in nature will refresh your mind."
     },
     remedy: {
-      hi: "गौमाता को हरा चारा खिलाएं और भगवान श्री विष्णु को तुलसी दल अर्पित करें।",
-      en: "Feed green fodder to a mother cow and offer Tulsi leaves to Lord Shri Vishnu."
+      hi: "श्री लक्ष्मी नारायण की वंदना करें और उन्हें सुगंधित पुष्प अर्पित करें।",
+      en: "Pray to Shri Lakshmi Narayan and offer fragrant flowers to Them."
     },
-    luckyColor: { hi: "हल्का हरा (Light Green)", en: "Light Green" },
-    luckyNumber: "5",
+    luckyColor: { hi: "गुलाबी (Pink)", en: "Pink" },
+    luckyNumber: "6",
     luckyTime: { hi: "प्रातः 11:00 से 12:30", en: "11:00 AM to 12:30 PM" },
-    luckyDate: "December 8, 2026",
+    luckyDate: "December 9, 2026",
     tagline: { hi: "पारस्परिक विश्वास और सहयोग ही सफल जीवन की सुदृढ़ आधारशिला हैं।", en: "Mutual trust and cooperation are the strong cornerstone of a successful life." }
   },
 
-  libra: {
+  scorpio: {
     meta: {
       planetaryPosition: "चंद्रमा का षष्ठम रिपु और सेवा भाव में पराक्रमी गोचर",
       predictionPower: "96%",
@@ -224,17 +257,17 @@ window.dailyHoroscope = {
       en: "Make regular exercise an integral part of your routine to further strengthen your immunity. Exercising restraint in diet and lifestyle is necessary to avoid the effects of seasonal changes. Adequate rest will maintain physical agility."
     },
     remedy: {
-      hi: "श्री लक्ष्मी नारायण की वंदना करें और किसी निर्धन व्यक्ति को अन्न का दान करें।",
-      en: "Pray to Shri Lakshmi Narayan and donate food grains to a needy person."
+      hi: "बजरंग बाण का पूर्ण श्रद्धाभाव से पाठ करें और मस्तक पर लाल चंदन का तिलक धारण करें।",
+      en: "Recite the Bajrang Baan with full devotion and apply a red sandalwood tilak on your forehead."
     },
-    luckyColor: { hi: "गुलाबी (Pink)", en: "Pink" },
-    luckyNumber: "6",
+    luckyColor: { hi: "रक्त वर्ण (Blood Red)", en: "Blood Red" },
+    luckyNumber: "9",
     luckyTime: { hi: "दोपहर 01:30 से 03:00", en: "01:30 PM to 03:00 PM" },
-    luckyDate: "December 8, 2026",
+    luckyDate: "December 9, 2026",
     tagline: { hi: "कठोर अनुशासन और निरंतर परिश्रम ही विजय का सुनिश्चित मार्ग हैं।", en: "Strict discipline and continuous hard work are the assured path to victory." }
   },
 
-  scorpio: {
+  sagittarius: {
     meta: {
       planetaryPosition: "चंद्रमा का पंचम विद्या, बुद्धि और संतान भाव में शुभ गोचर",
       predictionPower: "98%",
@@ -257,17 +290,17 @@ window.dailyHoroscope = {
       en: "You will experience yourself as mentally very alert, cheerful, and physically completely healthy. Must practice morning meditation to keep your inner energy balanced. A sattvic lifestyle will keep you energetic throughout the day."
     },
     remedy: {
-      hi: "बजरंग बाण का पूर्ण श्रद्धाभाव से पाठ करें और मस्तक पर लाल चंदन का तिलक धारण करें।",
-      en: "Recite the Bajrang Baan with full devotion and apply a red sandalwood tilak on your forehead."
+      hi: "भगवान श्री हरि विष्णु को पीले पुष्प अर्पित करें और विष्णु सहस्रनाम का पाठ करें।",
+      en: "Offer yellow flowers to Lord Shri Hari Vishnu and recite the Vishnu Sahasranama."
     },
-    luckyColor: { hi: "रक्त वर्ण (Blood Red)", en: "Blood Red" },
-    luckyNumber: "9",
+    luckyColor: { hi: "पीला (Yellow)", en: "Yellow" },
+    luckyNumber: "3",
     luckyTime: { hi: "प्रातः 08:30 से 10:00", en: "08:30 AM to 10:00 AM" },
-    luckyDate: "December 8, 2026",
+    luckyDate: "December 9, 2026",
     tagline: { hi: "बौद्धिक स्पष्टता और रचनात्मकता ही मनुष्य की वास्तविक शक्ति हैं।", en: "Intellectual clarity and creativity are the true strengths of a human being." }
   },
 
-  sagittarius: {
+  capricorn: {
     meta: {
       planetaryPosition: "चंद्रमा का चतुर्थ सुख और माता भाव में मंगलकारी गोचर",
       predictionPower: "96%",
@@ -290,17 +323,17 @@ window.dailyHoroscope = {
       en: "Keep yourself away from any kind of mental stress and give importance to adequate rest. Regular pranayama and a sattvic diet will prove highly beneficial for heart and chest health. Spend the evening in a peaceful environment."
     },
     remedy: {
-      hi: "भगवान श्री हरि विष्णु को पीले पुष्प अर्पित करें और विष्णु सहस्रनाम का पाठ करें।",
-      en: "Offer yellow flowers to Lord Shri Hari Vishnu and recite the Vishnu Sahasranama."
+      hi: "शनिदेव की आराधना करें और पीपल के वृक्ष के समीप तिल के तेल का दीपक प्रज्वलित करें।",
+      en: "Worship Lord Shani and light a sesame oil lamp near a Peepal tree."
     },
-    luckyColor: { hi: "पीला (Yellow)", en: "Yellow" },
-    luckyNumber: "3",
+    luckyColor: { hi: "नीला (Blue)", en: "Blue" },
+    luckyNumber: "8",
     luckyTime: { hi: "दोपहर 12:30 से 02:00", en: "12:30 PM to 02:00 PM" },
-    luckyDate: "December 8, 2026",
+    luckyDate: "December 9, 2026",
     tagline: { hi: "पारिवारिक सद्भाव और मानसिक शांति ही जीवन का सबसे बड़ा सुख हैं।", en: "Family harmony and mental peace are the greatest joys of life." }
   },
 
-  capricorn: {
+  aquarius: {
     meta: {
       planetaryPosition: "चंद्रमा का तृतीय पराक्रम और भ्रातृ भाव में ऊर्जावान गोचर",
       predictionPower: "97%",
@@ -323,17 +356,17 @@ window.dailyHoroscope = {
       en: "Your physical strength, enthusiasm, and mental agility will remain at a very high level today. Direct this boundless energy towards creative tasks and regular exercise. Light yoga practice will be beneficial for the health of your shoulders and neck."
     },
     remedy: {
-      hi: "शनिदेव की आराधना करें और पीपल के वृक्ष के समीप तिल के तेल का दीपक प्रज्वलित करें।",
-      en: "Worship Lord Shani and light a sesame oil lamp near a Peepal tree."
+      hi: "शिव पंचाक्षर मंत्र (ॐ नमः शिवाय) का जप करें और शिवलिंग पर जल अर्पित करें।",
+      en: "Chant the Shiva Panchakshara Mantra (Om Namah Shivaya) and offer water on the Shivling."
     },
-    luckyColor: { hi: "नीला (Blue)", en: "Blue" },
-    luckyNumber: "8",
+    luckyColor: { hi: "गहरा नीला (Dark Blue)", en: "Dark Blue" },
+    luckyNumber: "4",
     luckyTime: { hi: "प्रातः 10:30 से 12:00", en: "10:30 AM to 12:00 PM" },
-    luckyDate: "December 8, 2026",
+    luckyDate: "December 9, 2026",
     tagline: { hi: "असीम साहस और उत्तम संवाद ही प्रत्येक विजय के प्रमुख आधार हैं।", en: "Boundless courage and excellent communication are the main foundations of every victory." }
   },
 
-  aquarius: {
+  pisces: {
     meta: {
       planetaryPosition: "चंद्रमा का द्वितीय धन और कुटुंब भाव में शुभ संचरण",
       predictionPower: "98%",
@@ -356,46 +389,13 @@ window.dailyHoroscope = {
       en: "Maintaining slight vigilance regarding the health of your eyes, mouth, and throat is necessary today. Consume only easily digestible and sattvic food for excellent physical well-being. Adequate water intake will keep your energy balanced throughout the day."
     },
     remedy: {
-      hi: "शिव पंचाक्षर मंत्र (ॐ नमः शिवाय) का जप करें और शिवलिंग पर जल अर्पित करें।",
-      en: "Chant the Shiva Panchakshara Mantra (Om Namah Shivaya) and offer water on the Shivling."
-    },
-    luckyColor: { hi: "गहरा नीला (Dark Blue)", en: "Dark Blue" },
-    luckyNumber: "4",
-    luckyTime: { hi: "प्रातः 09:30 से 11:00", en: "09:30 AM to 11:00 AM" },
-    luckyDate: "December 8, 2026",
-    tagline: { hi: "मधुर वाणी और वैचारिक स्पष्टता ही समृद्धि के सर्वोच्च साधन हैं।", en: "Sweet speech and clarity of thought are the supreme means of prosperity." }
-  },
-
-  pisces: {
-    meta: {
-      planetaryPosition: "चंद्रमा का आपकी अपनी राशि (लग्न) में ओजस्वी और प्रभावशाली गोचर",
-      predictionPower: "98%",
-      expertNote: { 
-        hi: "अपनी ही राशि (लग्न) में चंद्रमा का प्रवेश आपके व्यक्तित्व को अत्यंत कांतिमान, सौम्य और प्रभावशाली बनाएगा। आज आपका आत्मविश्वास, रचनात्मक ऊर्जा और निर्णय क्षमता अपने सर्वोच्च स्तर पर रहेगी। नवीन कार्यों के शुभारंभ हेतु यह दिन सर्वथा अनुकूल है।", 
-        en: "The entry of the Moon into your own sign (Lagna) will make your personality extremely radiant, gentle, and influential. Today your self-confidence, creative energy, and decision-making ability will be at their highest level. This day is completely favorable for launching new endeavors." 
-      }
-    },
-    ratings: { health: 5, wealth: 4, love: 5, career: 5 },
-    career: {
-      hi: "कार्यस्थल पर आपकी कुशल नेतृत्व क्षमता और सृजनात्मक विचारों की भूरि-भूरि प्रशंसा होगी। यदि आप किसी नवीन परियोजना अथवा व्यवसाय का शुभारंभ करना चाहते हैं, तो आज का दिवस अत्यंत मंगलकारी है। समाज में आपकी प्रतिष्ठा और सम्मान बढ़ेगा।",
-      en: "Your efficient leadership skills and creative ideas will be highly praised at the workplace. If you wish to launch a new project or business, today is extremely auspicious. Your prestige and honor in society will increase."
-    },
-    love: {
-      hi: "आपका सकारात्मक और स्नेहपूर्ण व्यवहार दांपत्य जीवन में अपार आत्मीयता और उल्लास का संचार करेगा। अविवाहित जातकों को विवाह के सुयोग्य प्रस्ताव प्राप्त हो सकते हैं। पारिवारिक सामंजस्य और प्रियजनों का समर्थन आपको मानसिक शांति प्रदान करेगा।",
-      en: "Your positive and affectionate behavior will infuse immense intimacy and joy into married life. Unmarried natives may receive suitable marriage proposals. Family harmony and the support of loved ones will provide you with mental peace."
-    },
-    health: {
-      hi: "आप स्वयं को शारीरिक रूप से पूर्णतः स्वस्थ, स्फूर्तिवान और मानसिक रूप से अत्यंत प्रसन्न अनुभव करेंगे। अपने उत्तम आरोग्य को स्थिर रखने हेतु प्रातःकाल योग और ध्यान को अपनी दिनचर्या में सम्मिलित करें। सकारात्मक ऊर्जा आपको दिनभर प्रफुल्लित रखेगी।",
-      en: "You will experience yourself as physically completely healthy, agile, and mentally very cheerful. To stabilize your excellent well-being, include morning yoga and meditation in your daily routine. Positive energy will keep you joyful all day."
-    },
-    remedy: {
       hi: "देवगुरु बृहस्पति के बीज मंत्र का जप करें और किसी विद्यार्थी को पठन-पाठन सामग्री भेंट करें।",
       en: "Chant the Beej Mantra of Devguru Jupiter and gift study materials to a student."
     },
     luckyColor: { hi: "हल्का पीला (Pale Yellow)", en: "Pale Yellow" },
     luckyNumber: "7",
-    luckyTime: { hi: "प्रातः 07:30 से 09:00", en: "07:30 AM to 09:00 AM" },
-    luckyDate: "December 8, 2026",
-    tagline: { hi: "अडिग आत्मविश्वास और सकारात्मक आचरण ही सफलता के प्रबल आधार हैं।", en: "Unwavering self-confidence and positive conduct are the strong foundations of success." }
+    luckyTime: { hi: "प्रातः 09:30 से 11:00", en: "09:30 AM to 11:00 AM" },
+    luckyDate: "December 9, 2026",
+    tagline: { hi: "मधुर वाणी और वैचारिक स्पष्टता ही समृद्धि के सर्वोच्च साधन हैं।", en: "Sweet speech and clarity of thought are the supreme means of prosperity." }
   }
 };
