@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MA Admin Login</title>
+  <link rel="stylesheet" href="./MA.css">
+</head>
+<body class="ma-login-page">
+  <!--
+    Login UI shell only.
+    Google sign-in + username + password flow will be wired to the
+    finalized Worker API. Do not collect or transmit credentials yet.
+  -->
+  <main class="ma-login-wrap">
+    <section class="ma-login-card">
+      <p class="ma-eyebrow">MAHADEV ASTROLOGER MA</p>
+      <h1>Admin Login</h1>
+      <p class="ma-muted">Secure administrator access</p>
+
+      <div class="ma-field">
+        <label for="ma-username">Username</label>
+        <input id="ma-username" name="username" type="text"
+               autocomplete="username" placeholder="Enter username" disabled>
+      </div>
+
+      <div class="ma-field">
+        <label for="ma-password">Password</label>
+        <input id="ma-password" name="password" type="password"
+               autocomplete="current-password" placeholder="Enter password" disabled>
+      </div>
+
+      <button id="ma-login" class="ma-button" type="button" disabled>
+        Login (not connected)
+      </button>
+
+      <p class="ma-note">
+        Google authentication and secure login will be enabled after the
+        backend authentication flow is finalized.
+      </p>
+    </section>
+  </main>
+  <script src="./MA-auth.js" defer></script>
+</body>
+</html>

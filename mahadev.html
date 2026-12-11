@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MA Admin Dashboard</title>
+  <link rel="stylesheet" href="./MA.css">
+</head>
+<body>
+  <!--
+    MA Admin Dashboard starter.
+    Authentication and role-protected data loading will be connected
+    only after the Worker API contract is finalized and tested.
+  -->
+  <header class="ma-header">
+    <div>
+      <p class="ma-eyebrow">MAHADEV ASTROLOGER MA</p>
+      <h1>Admin Dashboard</h1>
+    </div>
+    <button id="ma-logout" class="ma-button ma-button-secondary" type="button" disabled>
+      Logout (not connected)
+    </button>
+  </header>
+
+  <main class="ma-main">
+    <section class="ma-panel">
+      <h2>Admin Panel Setup</h2>
+      <p>
+        The dashboard shell is ready. Login verification, secure session
+        validation, role permissions, and dashboard operations are not
+        connected yet.
+      </p>
+      <p class="ma-note">
+        Do not use this page for administrative actions until backend
+        authentication and authorization have been implemented.
+      </p>
+    </section>
+
+    <section class="ma-grid" aria-label="Dashboard modules">
+      <article class="ma-card"><h3>Products</h3><p>Module pending integration</p></article>
+      <article class="ma-card"><h3>Feedback</h3><p>Module pending integration</p></article>
+      <article class="ma-card"><h3>Admin Management</h3><p>Super Admin permissions pending</p></article>
+      <article class="ma-card"><h3>Activity Logs</h3><p>Module pending integration</p></article>
+    </section>
+  </main>
+
+  <script src="./MA-auth.js" defer></script>
+  <script src="./MA-panel.js" defer></script>
+</body>
+</html>

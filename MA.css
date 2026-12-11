@@ -1,0 +1,53 @@
+/* MA Admin Panel — starter styles. No authentication logic lives here. */
+:root {
+  color-scheme: dark;
+  --ma-bg: #090b13;
+  --ma-surface: #121726;
+  --ma-surface-2: #191f31;
+  --ma-text: #f5f1e8;
+  --ma-muted: #a9b0c2;
+  --ma-gold: #d7b56d;
+  --ma-border: rgba(215, 181, 109, .24);
+  --ma-radius: 16px;
+  font-family: Inter, Poppins, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at top right, #20213a 0, var(--ma-bg) 42%);
+  color: var(--ma-text);
+}
+.ma-header {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 20px; padding: 28px clamp(18px, 5vw, 64px);
+  border-bottom: 1px solid var(--ma-border);
+}
+.ma-eyebrow { color: var(--ma-gold); letter-spacing: .16em; font-size: .72rem; font-weight: 700; }
+h1 { margin: 6px 0; font-size: clamp(1.7rem, 4vw, 2.5rem); }
+.ma-main { width: min(1100px, 92%); margin: 36px auto; }
+.ma-panel, .ma-card, .ma-login-card {
+  background: linear-gradient(145deg, var(--ma-surface), var(--ma-surface-2));
+  border: 1px solid var(--ma-border); border-radius: var(--ma-radius);
+  padding: 24px;
+}
+.ma-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-top: 18px; }
+.ma-card h3 { color: var(--ma-gold); margin-top: 0; }
+.ma-note { color: #e4c98d; font-size: .9rem; line-height: 1.55; }
+.ma-muted { color: var(--ma-muted); }
+.ma-login-page { display: grid; place-items: center; padding: 24px; }
+.ma-login-wrap { width: min(440px, 100%); }
+.ma-login-card { padding: clamp(24px, 5vw, 38px); }
+.ma-field { display: grid; gap: 8px; margin: 18px 0; }
+.ma-field label { color: var(--ma-muted); font-size: .92rem; }
+.ma-field input {
+  width: 100%; padding: 13px 14px; border-radius: 10px;
+  border: 1px solid var(--ma-border); background: #0b1020; color: var(--ma-text);
+}
+.ma-button {
+  border: 1px solid var(--ma-gold); border-radius: 10px;
+  background: var(--ma-gold); color: #17130a; font-weight: 700;
+  padding: 12px 18px; cursor: pointer;
+}
+.ma-button-secondary { background: transparent; color: var(--ma-gold); }
+.ma-button:disabled, input:disabled { opacity: .55; cursor: not-allowed; }
