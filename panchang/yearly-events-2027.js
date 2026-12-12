@@ -277,3 +277,4 @@ window.YEARLY_EVENTS_2027 = {
     "2027-12-27": { en: "Somvati Amavasya, Snan-Daan Shradh Amavasya", hi: "सोमवती अमावस्या, स्नान-दान श्राद्ध अमावस्या", desc_en: "Sacred Monday Amavasya for holy bath, charity, and ancestral rites.", desc_hi: "सोम-स्नान-दान श्राद्ध की अमावस्या, सोमवती अमावस्या" },
     "2027-12-29": { en: "Chandra Darshan, Muhurt 45", hi: "चन्द्रदर्शन, मुहूर्त 45", desc_en: "First sighting of the crescent moon and Muhurt 45.", desc_hi: "बुध-चन्द्रदर्शन, मुहूर्त 45" },
     "2027-12-31": { en: "Vinayaki Shri Ganesh Chaturthi Vrat", hi: "वैनायकी श्रीगणेश चतुर्थी व्रत", desc_en: "Shukla Paksha Chaturthi fast dedicated to Lord Ganesha.", desc_hi: "शुक्र-वैनायकी श्रीगणेश चतुर्थी व्रत" }
+};
