@@ -1,3 +1,4 @@
+/latest-guide/article/* /latest-guide/article.html 200
 /202* /      301
 /p/* /      301
 /*.html  /:splat 301
