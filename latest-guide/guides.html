@@ -9,20 +9,20 @@
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3541428040051953"
      crossorigin="anonymous"></script>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-   
+
     <script src="/assets/js/translations.js"></script>
-    <script src="guides-trans.js"></script>   
+    <script src="guides-trans.js"></script>
     <script src="/assets/js/layout.js"></script>
-    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/style.css">
     <style>
         .guide-main-container { padding: 120px 20px 60px; max-width: 1100px; margin: auto; min-height: 80vh; }
         .hero-title { text-align: center; margin-bottom: 50px; }
         .hero-title h1 { font-family: 'Cinzel'; color: var(--gold); font-size: 2.5rem; letter-spacing: 2px; text-shadow: 0 0 15px rgba(197,160,89,0.3); }
-        
-        #blogger-posts { 
-            display: grid; 
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
-            gap: 25px; 
+
+        #blogger-posts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
         }
 
         .article-card {
@@ -54,12 +54,12 @@
 
         .article-card h3 { font-family: 'Cinzel'; color: var(--gold); margin-bottom: 12px; font-size: 1.15rem; line-height: 1.4; }
         .article-card p { color: #aaa; font-size: 0.9rem; line-height: 1.6; margin-bottom: 20px; font-weight: 300; }
-        
-        .read-btn { 
-            color: var(--gold); 
-            text-decoration: none; 
-            font-weight: 600; 
-            font-size: 0.8rem; 
+
+        .read-btn {
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.8rem;
             letter-spacing: 1.5px;
             font-family: 'Cinzel';
             transition: 0.3s;
@@ -127,19 +127,19 @@
 
         <!-- Native Post Section -->
         <div id="native-posts" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; margin-bottom: 25px;">
-            
+
             <div class="article-card" style="border: 1px solid var(--gold); background: linear-gradient(145deg, rgba(245,197,66,0.05), transparent);">
                 <div style="width: 100%; height: 180px; background: #0a0a14; display:flex; align-items:center; justify-content:center; font-size: 55px; border-radius: 2px; margin-bottom: 15px; border: 1px solid rgba(197, 160, 89, 0.2); text-shadow: 0 0 20px var(--gold);">
                     🔱🌺🕉️
                 </div>
-                
+
                 <div style="flex-grow: 1;">
                     <span style="color: #000; background: var(--gold); font-size: 0.75rem; font-weight: bold; padding: 3px 8px; border-radius: 4px; margin-bottom: 12px; display: inline-block;" data-key="guide_special_tag">🔥 TODAY'S SPECIAL</span>
-                    
+
                     <h3 data-key="guide_native_title1">Hindu New Year 2083 & Chaitra Navratri</h3>
                     <p data-key="guide_native_desc1">Discover the astrological impact of this special Nav Samvatsar with Jupiter as the King and Mars as the Minister, along with Mahadev's infallible remedies.</p>
                 </div>
-                
+
                 <a href="chaitra-navratri-2026.html" class="read-btn" data-key="guide_read_btn">READ FULL ARTICLE ➔</a>
             </div>
 
@@ -165,8 +165,8 @@
 
     <div id="footer-placeholder"></div>
 
-    <script type="module" src="../assets/js/firebase-handler.js"></script>
-    <script src="../assets/js/blogger-fetcher.js"></script>
+    <script type="module" src="/assets/js/firebase-handler.js"></script>
+    <script src="/assets/js/blogger-fetcher.js"></script>
 
     <!-- 🔱 Inline Translation Logic Setup -->
     <script>
@@ -175,14 +175,14 @@
         const updateGuideText = () => {
             const lang = getLang();
             const translations = window.pageTranslations?.[lang] || window.translations?.[lang];
-            
+
             if (!translations) return;
 
             const elements = document.querySelectorAll('[data-key]');
             elements.forEach(el => {
                 const key = el.getAttribute('data-key');
                 if (translations[key]) {
-                    el.innerHTML = translations[key]; 
+                    el.innerHTML = translations[key];
                 }
             });
         };
