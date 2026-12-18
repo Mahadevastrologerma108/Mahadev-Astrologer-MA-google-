@@ -140,7 +140,7 @@
                     <p data-key="guide_native_desc1">Discover the astrological impact of this special Nav Samvatsar with Jupiter as the King and Mars as the Minister, along with Mahadev's infallible remedies.</p>
                 </div>
 
-                <a href="chaitra-navratri-2026.html" class="read-btn" data-key="guide_read_btn">READ FULL ARTICLE ➔</a>
+                <a href="/latest-guide/chaitra-navratri-2026" class="read-btn" data-key="guide_read_btn">READ FULL ARTICLE ➔</a>
             </div>
 
         </div>
@@ -150,9 +150,6 @@
             <div class="loading-wisdom" data-key="guide_loading">🔱 Seeking Ancient Wisdom...</div>
         </div>
 
-        <div style="text-align: center; width: 100%;">
-            <button id="load-more-btn" onclick="fetchNextBatch()" class="premium-load-btn" style="display:none;" data-key="btn_view_more">VIEW MORE GUIDES 🔱</button>
-        </div>
 
         <!-- SEO Article for AdSense Optimization -->
         <article class="seo-article">
@@ -170,7 +167,7 @@
 
     <!-- 🔱 Inline Translation Logic Setup -->
     <script>
-        const getLang = () => localStorage.getItem('selectedLang') || 'en';
+        const getLang = () => localStorage.getItem('selectedLanguage') || 'en';
 
         const updateGuideText = () => {
             const lang = getLang();
