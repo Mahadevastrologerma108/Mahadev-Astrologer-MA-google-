@@ -100,9 +100,17 @@
 
         document.querySelectorAll('[data-key]').forEach(el => {
             const val = t[lang][el.getAttribute('data-key')];
+
             if (val) {
-                if (el.tagName === 'A' && !el.getAttribute('data-key').includes('nav')) el.href = val;
-                else el.innerHTML = val;
+                if (
+                    el.tagName === 'A' &&
+                    !el.getAttribute('data-key').includes('nav') &&
+                    el.getAttribute('data-key') !== 'guide_read_btn'
+                ) {
+                    el.href = val;
+                } else {
+                    el.innerHTML = val;
+                }
             }
         });
 
