@@ -81,7 +81,7 @@ window.renderBloggerPosts = function(data) {
     updateLoadMoreButton(entries.length);
 
     if (window.updateContent) {
-        window.updateContent(localStorage.getItem('selectedLanguage') || 'hi');
+        window.updateContent(localStorage.getItem('selectedLang') || 'hi');
     }
 };
 
