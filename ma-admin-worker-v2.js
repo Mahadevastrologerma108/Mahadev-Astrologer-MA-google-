@@ -1,8 +1,8 @@
-
+﻿
 // ============================================================
 // MAHADEV ASTROLOGER MA
 // ADMIN API WORKER V2
-// PART 1 OF 4 — CORE, SECURITY & FIREBASE AUTH
+// PART 1 OF 4 â€” CORE, SECURITY & FIREBASE AUTH
 // ============================================================
 
 const SESSION_COOKIE = "__Host-ma_admin_session";
@@ -38,7 +38,8 @@ const PERMISSIONS = {
   ],
   support_staff: [
     "dashboard.read",
-    "feedback.read"
+    "feedback.read",
+    "feedback.manage"
   ]
 };
 
@@ -417,7 +418,7 @@ function isGoogleLogin(claims) {
 // ============================================================
 
 // ============================================================
-// PART 2 OF 4 — FIRESTORE, SERVICE ACCOUNT & D1 SESSIONS
+// PART 2 OF 4 â€” FIRESTORE, SERVICE ACCOUNT & D1 SESSIONS
 // ============================================================
 
 let serviceTokenCache = null;
@@ -860,7 +861,7 @@ function requirePermission(actor, permission) {
 // ============================================================
 
 // ============================================================
-// PART 3 OF 4 — LOGIN, ADMIN MANAGEMENT & AUDIT
+// PART 3 OF 4 â€” LOGIN, ADMIN MANAGEMENT & AUDIT
 // ============================================================
 
 async function auditLog(env, actorUid, action, targetUid = null, details = {}) {
@@ -1058,9 +1059,10 @@ async function listAdmins(env) {
       END AS credentials_enabled
     FROM admin_users u
     LEFT JOIN admin_credentials c ON c.uid = u.uid
+    WHERE LOWER(u.email) <> LOWER(?)
     ORDER BY u.created_at DESC
     LIMIT 500
-  `).all();
+  `).bind(String(env.SUPER_ADMIN_EMAIL || "")).all();
 
   return result.results || [];
 }
@@ -1287,7 +1289,7 @@ async function deleteAdmin(env, actor, body) {
 // ============================================================
 
 // ============================================================
-// PART 4 OF 4 — FEEDBACK, INVENTORY, DASHBOARD & ROUTER
+// PART 4 OF 4 â€” FEEDBACK, INVENTORY, DASHBOARD & ROUTER
 // ============================================================
 
 // ------------------------------------------------------------
@@ -1531,12 +1533,14 @@ async function dashboardStats(env) {
         SELECT COUNT(*) AS total
         FROM admin_users
         WHERE status = 'active'
-      `).first(),
+          AND LOWER(email) <> LOWER(?)
+      `).bind(String(env.SUPER_ADMIN_EMAIL || "")).first(),
       env.DB.prepare(`
         SELECT COUNT(*) AS total
         FROM admin_users
         WHERE status = 'suspended'
-      `).first(),
+          AND LOWER(email) <> LOWER(?)
+      `).bind(String(env.SUPER_ADMIN_EMAIL || "")).first(),
       env.DB.prepare(`
         SELECT COUNT(*) AS total
         FROM admin_audit_logs
@@ -1974,5 +1978,11 @@ export default {
 };
 
 // ============================================================
-// PART 4 END — WORKER FILE COMPLETE
+// PART 4 END â€” WORKER FILE COMPLETE
 // ============================================================
+
+
+
+
+
+

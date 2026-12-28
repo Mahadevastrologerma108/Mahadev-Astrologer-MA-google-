@@ -1,20 +1,76 @@
-/*
- * MA Admin authentication module — intentionally not wired yet.
- *
- * Pending finalized backend contract:
- * - Firebase Google sign-in
- * - Admin username + password verification
- * - HttpOnly session cookie issued by admin-api.mahadevastrologerma.in
- * - Session validation, logout, CSRF/origin protections
- *
- * Never store session tokens or passwords in localStorage/sessionStorage.
- * Do not enable the disabled login controls until the Worker endpoints
- * and response contract have been implemented and security-tested.
- */
+﻿import { auth, provider } from "./assets/js/firebase-config.js";
+import {
+  signInWithPopup,
+  signOut
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
 (() => {
   "use strict";
+
+  const API_BASE = "http://127.0.0.1:8787";
+
+  const loginButton = document.getElementById("ma-google-login");
+  const statusEl = document.getElementById("ma-auth-status");
+
+  if (!loginButton || !statusEl) {
+    console.error("MA Admin login elements not found.");
+    return;
+  }
+
+  function setStatus(message) {
+    statusEl.textContent = message;
+  }
+
+  loginButton.addEventListener("click", async () => {
+    loginButton.disabled = true;
+    setStatus("Opening secure Google sign-in...");
+
+    try {
+      // Step 1: Firebase Google authentication
+      const credential = await signInWithPopup(auth, provider);
+      const user = credential.user;
+
+      // Step 2: Obtain fresh Firebase ID token
+      const firebaseToken = await user.getIdToken(true);
+
+      setStatus("Verifying administrator access...");
+
+      // Step 3: Exchange Firebase token for Worker session
+      const response = await fetch(
+        `${API_BASE}/auth/login`,
+        {
+          method: "POST",
+          credentials: "include",
+          headers: {
+            "Content-Type": "application/json",
+            "X-Requested-With": "XMLHttpRequest"
+          },
+          body: JSON.stringify({ firebaseToken })
+        }
+      );
+
+      const result = await response.json();
+
+      if (!response.ok || result.success !== true) {
+        await signOut(auth);
+        throw new Error(result.error || "Administrator authentication failed.");
+      }
+
+      setStatus("Login successful. Opening Admin Dashboard...");
+
+      window.location.replace("./mahadev.html");
+
+    } catch (error) {
+      console.error("MA Admin Login Error:", error);
+
+      setStatus(error.message || "Login failed. Please try again.");
+      loginButton.disabled = false;
+    }
+  });
+
   window.MAAdminAuth = Object.freeze({
-    initialized: false,
-    status: "pending-backend-integration"
+    initialized: true,
+    status: "ready"
   });
 })();
+
