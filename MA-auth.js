@@ -1,4 +1,4 @@
-﻿import { auth, provider } from "./assets/js/firebase-config.js";
+import { auth, provider } from "./assets/js/firebase-config.js";
 import {
   signInWithPopup,
   signOut
@@ -7,7 +7,7 @@ import {
 (() => {
   "use strict";
 
-  const API_BASE = "http://127.0.0.1:8787";
+  const API_BASE = "https://admin-api.mahadevastrologerma.in";
 
   const loginButton = document.getElementById("ma-google-login");
   const statusEl = document.getElementById("ma-auth-status");
@@ -37,7 +37,7 @@ import {
 
       // Step 3: Exchange Firebase token for Worker session
       const response = await fetch(
-        `${API_BASE}/auth/login`,
+        `${API_BASE}/auth/super-admin/login`,
         {
           method: "POST",
           credentials: "include",

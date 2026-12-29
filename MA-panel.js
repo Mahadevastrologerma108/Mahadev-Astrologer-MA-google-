@@ -1,8 +1,8 @@
-﻿
+
 (() => {
   "use strict";
 
-  const API_BASE = "http://127.0.0.1:8787";
+  const API_BASE = "https://admin-api.mahadevastrologerma.in";
 
   const $ = (id) => document.getElementById(id);
 
