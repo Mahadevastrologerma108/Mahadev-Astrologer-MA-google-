@@ -1,0 +1,25 @@
+﻿# Local secrets and environment
+.dev.vars
+.dev.vars.*
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*service-account*.json
+*firebase-adminsdk*.json
+
+# Local development
+.wrangler/
+node_modules/
+.DS_Store
+Thumbs.db
+
+# Local backups
+backup-before-encoding-fix/
+*.before-test-firestore-backup
+*.firestore-diagnostic-backup
+*.pre-freeze-backup.js
+
+# Temporary logs
+*.log

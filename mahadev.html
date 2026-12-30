@@ -1,50 +1,246 @@
+﻿
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MA Admin Dashboard</title>
+  <meta name="theme-color" content="#080b18">
+  <title>Mahadev Astrologer MA — Admin Dashboard</title>
   <link rel="stylesheet" href="./MA.css">
 </head>
 <body>
-  <!--
-    MA Admin Dashboard starter.
-    Authentication and role-protected data loading will be connected
-    only after the Worker API contract is finalized and tested.
-  -->
   <header class="ma-header">
     <div>
       <p class="ma-eyebrow">MAHADEV ASTROLOGER MA</p>
       <h1>Admin Dashboard</h1>
+      <p id="ma-user-info" class="ma-muted">Verifying administrator...</p>
     </div>
-    <button id="ma-logout" class="ma-button ma-button-secondary" type="button" disabled>
-      Logout (not connected)
+    <button id="ma-logout" class="ma-button ma-button-secondary"
+      type="button" disabled>
+      Verifying Session...
     </button>
   </header>
 
   <main class="ma-main">
-    <section class="ma-panel">
-      <h2>Admin Panel Setup</h2>
-      <p>
-        The dashboard shell is ready. Login verification, secure session
-        validation, role permissions, and dashboard operations are not
-        connected yet.
+
+    <!-- DASHBOARD OVERVIEW -->
+    <section class="ma-panel" id="ma-dashboard-section">
+      <div class="ma-section-heading">
+        <div>
+          <h2>Dashboard Overview</h2>
+          <p class="ma-muted">Live administrative statistics</p>
+        </div>
+        <button id="ma-stats-refresh" class="ma-button" type="button">
+          Refresh Statistics
+        </button>
+      </div>
+
+      <p id="ma-stats-status" class="ma-note" role="status">
+        Loading dashboard statistics...
       </p>
-      <p class="ma-note">
-        Do not use this page for administrative actions until backend
-        authentication and authorization have been implemented.
-      </p>
+
+      <div class="ma-grid">
+        <article class="ma-card">
+          <h3>Feedback</h3>
+          <p>Total: <strong id="ma-stat-feedback-total">—</strong></p>
+          <p>Pending: <strong id="ma-stat-feedback-pending">—</strong></p>
+          <p>Approved: <strong id="ma-stat-feedback-approved">—</strong></p>
+          <p>Rejected: <strong id="ma-stat-feedback-rejected">—</strong></p>
+        </article>
+
+        <article class="ma-card">
+          <h3>Inventory</h3>
+          <p>Products: <strong id="ma-stat-products">—</strong></p>
+          <p>Total Stock: <strong id="ma-stat-stock">—</strong></p>
+          <p>Low Stock: <strong id="ma-stat-low-stock">—</strong></p>
+        </article>
+
+        <article class="ma-card">
+          <h3>Administrators</h3>
+          <p>Active: <strong id="ma-stat-admin-active">—</strong></p>
+          <p>Suspended: <strong id="ma-stat-admin-suspended">—</strong></p>
+          <p>Audit Entries: <strong id="ma-stat-audit-count">—</strong></p>
+        </article>
+      </div>
     </section>
 
-    <section class="ma-grid" aria-label="Dashboard modules">
-      <article class="ma-card"><h3>Products</h3><p>Module pending integration</p></article>
-      <article class="ma-card"><h3>Feedback</h3><p>Module pending integration</p></article>
-      <article class="ma-card"><h3>Admin Management</h3><p>Super Admin permissions pending</p></article>
-      <article class="ma-card"><h3>Activity Logs</h3><p>Module pending integration</p></article>
+    <!-- INVENTORY -->
+    <section class="ma-panel ma-inventory-panel" id="ma-inventory-section">
+      <div class="ma-section-heading">
+        <div>
+          <h2>Products & Inventory</h2>
+          <p class="ma-muted">Manage product stock from Firestore.</p>
+        </div>
+        <div>
+          <button id="ma-inventory-refresh" class="ma-button" type="button">
+            Refresh Inventory
+          </button>
+          <button id="ma-inventory-bulk-save" class="ma-button" type="button">
+            Save All Stock Changes
+          </button>
+        </div>
+      </div>
+
+      <p id="ma-inventory-status" class="ma-note" role="status">
+        Inventory not loaded yet.
+      </p>
+
+      <div class="ma-table-wrap">
+        <table class="ma-table">
+          <thead>
+            <tr>
+              <th>Product ID</th>
+              <th>Product Name</th>
+              <th>Current Stock</th>
+              <th>Last Updated</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="ma-inventory-body">
+            <tr><td colspan="5">Inventory not loaded yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
     </section>
+
+    <!-- CUSTOMER FEEDBACK -->
+    <section class="ma-panel" id="ma-feedback-section">
+      <div class="ma-section-heading">
+        <div>
+          <h2>Customer Feedback</h2>
+          <p class="ma-muted">Review, moderate and reply to customer feedback.</p>
+        </div>
+        <button id="ma-feedback-refresh" class="ma-button" type="button">
+          Refresh Feedback
+        </button>
+      </div>
+
+      <p id="ma-feedback-status" class="ma-note" role="status">
+        Feedback not loaded yet.
+      </p>
+
+      <div class="ma-table-wrap">
+        <table class="ma-table">
+          <thead>
+            <tr>
+              <th>Feedback ID</th>
+              <th>Customer</th>
+              <th>Rating</th>
+              <th>Feedback</th>
+              <th>Status</th>
+              <th>Admin Reply</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="ma-feedback-body">
+            <tr><td colspan="7">Feedback not loaded yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ADMIN MANAGEMENT -->
+    <section class="ma-panel" id="ma-admin-section">
+      <div class="ma-section-heading">
+        <div>
+          <h2>Admin Management</h2>
+          <p class="ma-muted">Manage administrator accounts and roles.</p>
+        </div>
+        <button id="ma-admin-refresh" class="ma-button" type="button">
+          Refresh Admins
+        </button>
+      </div>
+
+      <div id="ma-admin-create-area">
+        <h3>Add Administrator</h3>
+        <p class="ma-muted">
+          First obtain a verified Google Firebase ID token for the candidate.
+        </p>
+
+        <div class="ma-form-grid">
+          <label>
+            Candidate Firebase ID Token
+            <textarea id="ma-admin-token" rows="3"
+              autocomplete="off"
+              placeholder="Paste candidate Firebase ID token"></textarea>
+          </label>
+
+          <label>
+            Administrator Role
+            <select id="ma-admin-role">
+              <option value="admin">Admin</option>
+              <option value="moderator">Moderator</option>
+              <option value="product_manager">Product Manager</option>
+              <option value="support_staff">Support Staff</option>
+            </select>
+          </label>
+
+          <button id="ma-admin-create" class="ma-button" type="button">
+            Create Administrator
+          </button>
+        </div>
+      </div>
+
+      <p id="ma-admin-status" class="ma-note" role="status">
+        Administrator list not loaded yet.
+      </p>
+
+      <div class="ma-table-wrap">
+        <table class="ma-table">
+          <thead>
+            <tr>
+              <th>Email</th>
+              <th>Role</th>
+              <th>Status</th>
+              <th>Credentials</th>
+              <th>Created</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="ma-admin-body">
+            <tr><td colspan="6">Administrator list not loaded yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ACTIVITY LOGS -->
+    <section class="ma-panel" id="ma-audit-section">
+      <div class="ma-section-heading">
+        <div>
+          <h2>Activity Logs</h2>
+          <p class="ma-muted">Recent administrative actions and audit history.</p>
+        </div>
+        <button id="ma-audit-refresh" class="ma-button" type="button">
+          Refresh Logs
+        </button>
+      </div>
+
+      <p id="ma-audit-status" class="ma-note" role="status">
+        Activity logs not loaded yet.
+      </p>
+
+      <div class="ma-table-wrap">
+        <table class="ma-table">
+          <thead>
+            <tr>
+              <th>Log ID</th>
+              <th>Actor UID</th>
+              <th>Action</th>
+              <th>Target UID</th>
+              <th>Details</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody id="ma-audit-body">
+            <tr><td colspan="6">Activity logs not loaded yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
   </main>
 
-  <script src="./MA-auth.js" defer></script>
   <script src="./MA-panel.js" defer></script>
 </body>
 </html>

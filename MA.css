@@ -51,3 +51,231 @@ h1 { margin: 6px 0; font-size: clamp(1.7rem, 4vw, 2.5rem); }
 }
 .ma-button-secondary { background: transparent; color: var(--ma-gold); }
 .ma-button:disabled, input:disabled { opacity: .55; cursor: not-allowed; }
+
+/* INVENTORY MODULE */
+.ma-inventory-panel {
+  margin-top: 20px;
+}
+
+.ma-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.ma-section-heading h2 {
+  margin: 0 0 8px;
+  color: var(--ma-gold);
+}
+
+.ma-section-heading p {
+  margin: 0;
+}
+
+.ma-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--ma-border);
+  border-radius: 12px;
+}
+
+.ma-table {
+  width: 100%;
+  min-width: 650px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.ma-table th,
+.ma-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--ma-border);
+  font-size: .9rem;
+}
+
+.ma-table th {
+  color: var(--ma-gold);
+  background: rgba(215, 181, 109, .08);
+  font-weight: 700;
+}
+
+.ma-table td {
+  color: var(--ma-text);
+  overflow-wrap: anywhere;
+}
+
+.ma-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.ma-table tbody tr:hover {
+  background: rgba(215, 181, 109, .04);
+}
+
+@media (max-width: 600px) {
+  .ma-section-heading {
+    align-items: stretch;
+  }
+
+  .ma-section-heading .ma-button {
+    width: 100%;
+  }
+
+  .ma-inventory-panel {
+    padding: 18px;
+  }
+}
+
+/* ==========================================
+   ADMIN DASHBOARD — FORMS & ACTION CONTROLS
+   ========================================== */
+
+[hidden] {
+  display: none !important;
+}
+
+.ma-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  align-items: end;
+  margin: 16px 0;
+}
+
+.ma-form-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: var(--ma-text);
+  font-size: .9rem;
+  font-weight: 600;
+}
+
+.ma-form-grid input,
+.ma-form-grid select,
+.ma-form-grid textarea,
+.ma-admin-create-area input,
+.ma-admin-create-area select,
+.ma-table input,
+.ma-table select,
+.ma-table textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  color: var(--ma-text);
+  background: rgba(10, 15, 30, .85);
+  border: 1px solid var(--ma-border);
+  border-radius: 8px;
+  font: inherit;
+  box-sizing: border-box;
+}
+
+.ma-form-grid input:focus,
+.ma-form-grid select:focus,
+.ma-form-grid textarea:focus,
+.ma-admin-create-area input:focus,
+.ma-admin-create-area select:focus,
+.ma-table input:focus,
+.ma-table select:focus {
+  outline: none;
+  border-color: var(--ma-gold);
+  box-shadow: 0 0 0 2px rgba(215, 181, 109, .15);
+}
+
+.ma-form-grid textarea,
+.ma-admin-create-area textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.ma-stock-input {
+  max-width: 110px;
+}
+
+.ma-table button,
+.ma-button {
+  cursor: pointer;
+  border: 1px solid var(--ma-gold);
+  border-radius: 7px;
+  padding: 8px 12px;
+  color: #17120a;
+  background: var(--ma-gold);
+  font: inherit;
+  font-size: .82rem;
+  font-weight: 700;
+  margin: 3px;
+  transition: opacity .2s ease, transform .2s ease;
+}
+
+.ma-table button:hover,
+.ma-button:hover {
+  opacity: .88;
+  transform: translateY(-1px);
+}
+
+.ma-table button:disabled,
+.ma-button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.ma-table button.danger,
+.ma-button.danger {
+  color: #fff;
+  background: #a83242;
+  border-color: #a83242;
+}
+
+.ma-table button.secondary,
+.ma-button.secondary {
+  color: var(--ma-text);
+  background: transparent;
+  border-color: var(--ma-border);
+}
+
+.ma-status {
+  margin: 12px 0;
+  color: var(--ma-text);
+  font-size: .9rem;
+  overflow-wrap: anywhere;
+}
+
+.ma-admin-create-area {
+  margin: 16px 0;
+  padding: 16px;
+  border: 1px solid var(--ma-border);
+  border-radius: 12px;
+  background: rgba(215, 181, 109, .04);
+}
+
+.ma-admin-create-area textarea {
+  width: 100%;
+  min-height: 85px;
+  margin: 10px 0;
+  padding: 10px;
+  box-sizing: border-box;
+}
+
+.ma-table td {
+  vertical-align: middle;
+}
+
+@media (max-width: 600px) {
+  .ma-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ma-table th,
+  .ma-table td {
+    padding: 10px;
+    font-size: .82rem;
+  }
+
+  .ma-table button {
+    margin: 2px;
+  }
+}
